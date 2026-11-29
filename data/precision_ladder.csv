@@ -23,3 +23,7 @@ m4-max,M4 Max,Q4_K_XL,unsloth b12588 (Metal),32.57,26.03,481.9,ok
 m4-max,M4 Max,IQ4_NL,mainline 418fe97 (Metal),35.23,27.64,470.9,ok
 m4-max,M4 Max,Q8_K_XL,unsloth b12588 (Metal),29.63,23.72,483.8,ok
 m4-max,M4 Max,BF16,mainline 418fe97 (Metal),26.47,20.64,496.2,ok
+m5-max,M5 Max,Q4_K_XL,unsloth b12588 (Metal),37.54,26.0,764.9,ok
+m5-max,M5 Max,IQ4_NL,mainline 418fe97 (Metal),40.24,34.03,803.9,ok
+m5-max,M5 Max,Q8_K_XL,unsloth b12588 (Metal),34.82,27.61,804.7,ok
+m5-max,M5 Max,BF16,mainline 418fe97 (Metal),29.9,23.9,741.4,ok

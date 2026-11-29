@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="840" height="584" viewBox="0 0 840 584" role="img" aria-label="DSpark speculative decoding: native engines vs early llama.cpp GGUF drafter Decode throughput at ctx 512 (median of 3). Native engines use official mtp.safetensors; llama.cpp uses Unsloth b12588-mix Q8_0 drafter." font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" data-x-scale="linear" data-y-scale="linear">
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="636" viewBox="0 0 840 636" role="img" aria-label="DSpark speculative decoding: native engines vs early llama.cpp GGUF drafter Decode throughput at ctx 512 (median of 3). Native engines use official mtp.safetensors; llama.cpp uses Unsloth b12588-mix Q8_0 drafter." font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" data-x-scale="linear" data-y-scale="linear">
 <title>DSpark speculative decoding: native engines vs early llama.cpp GGUF drafter Decode throughput at ctx 512 (median of 3). Native engines use official mtp.safetensors; llama.cpp uses Unsloth b12588-mix Q8_0 drafter.</title>
-<rect x="0.5" y="0.5" width="839" height="583" fill="#1a1a19" rx="8" stroke="#2c2c2a" stroke-width="1"/>
+<rect x="0.5" y="0.5" width="839" height="635" fill="#1a1a19" rx="8" stroke="#2c2c2a" stroke-width="1"/>
 <text x="24" y="40" font-size="16" fill="#f0efec" font-weight="600">DSpark speculative decoding: native engines vs early llama.cpp GGUF drafter</text>
 <text x="24" y="57" font-size="12" fill="#c3c2b7">Decode throughput at ctx 512 (median of 3). Native engines use official mtp.safetensors; llama.cpp uses</text>
 <text x="24" y="74" font-size="12" fill="#c3c2b7">Unsloth b12588-mix Q8_0 drafter.</text>
@@ -26,35 +26,39 @@
 <text x="368.68" y="233.5" font-size="12" fill="#f0efec" font-weight="600">119.7 tok/s</text>
 <text x="458.52" y="233.5" font-size="11" fill="#898781">3.23× (range 73–148)</text>
 <line x1="232.88" y1="114" x2="232.88" y2="240" stroke="#383835" stroke-width="1"/>
-<text x="24" y="309" font-size="13" fill="#f0efec" font-weight="600">llama.cpp Unsloth mix GGUF drafter (DSpark ON — 6/6 hosts negative)</text>
-<text x="24" y="333.5" font-size="12" fill="#c3c2b7">RTX PRO 6000 · llama.cpp</text>
-<path d="M232.88,322 H282.49 Q286.49,322 286.49,326 V332 Q286.49,336 282.49,336 H232.88 Z" fill="#e66767"><title>llama.cpp Unsloth mix GGUF drafter (DSpark ON — 6/6 hosts negative) · RTX PRO 6000 · llama.cpp: 50.2 tok/s 0.58× vs 87.1 (6.0% acc)</title></path>
-<text x="294.49" y="333.5" font-size="12" fill="#f0efec" font-weight="600">50.2 tok/s</text>
-<text x="376.89" y="333.5" font-size="11" fill="#898781">0.58× vs 87.1 (6.0% acc)</text>
-<text x="24" y="359.5" font-size="12" fill="#c3c2b7">RTX 5090 · llama.cpp</text>
-<path d="M232.88,348 H276.29 Q280.29,348 280.29,352 V358 Q280.29,362 276.29,362 H232.88 Z" fill="#e66767"><title>llama.cpp Unsloth mix GGUF drafter (DSpark ON — 6/6 hosts negative) · RTX 5090 · llama.cpp: 44.4 tok/s 0.54× vs 82.7 (7.5% acc)</title></path>
-<text x="288.29" y="359.5" font-size="12" fill="#f0efec" font-weight="600">44.4 tok/s</text>
-<text x="370.69" y="359.5" font-size="11" fill="#898781">0.54× vs 82.7 (7.5% acc)</text>
-<text x="24" y="385.5" font-size="12" fill="#c3c2b7">M4 Max · llama.cpp (Metal)</text>
-<path d="M232.88,374 H248.63 Q252.63,374 252.63,378 V384 Q252.63,388 248.63,388 H232.88 Z" fill="#d95926"><title>llama.cpp Unsloth mix GGUF drafter (DSpark ON — 6/6 hosts negative) · M4 Max · llama.cpp (Metal): 18.5 tok/s 0.57× vs 32.6 (10.1% acc)</title></path>
-<text x="260.63" y="385.5" font-size="12" fill="#f0efec" font-weight="600">18.5 tok/s</text>
-<text x="343.03" y="385.5" font-size="11" fill="#898781">0.57× vs 32.6 (10.1% acc)</text>
-<text x="24" y="411.5" font-size="12" fill="#c3c2b7">DGX Spark · llama.cpp</text>
-<path d="M232.88,400 H248.05 Q252.05,400 252.05,404 V410 Q252.05,414 248.05,414 H232.88 Z" fill="#d95926"><title>llama.cpp Unsloth mix GGUF drafter (DSpark ON — 6/6 hosts negative) · DGX Spark · llama.cpp: 18.0 tok/s 0.46× vs 39.0 (8.3% acc)</title></path>
-<text x="260.05" y="411.5" font-size="12" fill="#f0efec" font-weight="600">18.0 tok/s</text>
-<text x="342.45" y="411.5" font-size="11" fill="#898781">0.46× vs 39.0 (8.3% acc)</text>
-<text x="24" y="437.5" font-size="12" fill="#c3c2b7">RTX Spark · llama.cpp</text>
-<path d="M232.88,426 H247.1 Q251.1,426 251.1,430 V436 Q251.1,440 247.1,440 H232.88 Z" fill="#d95926"><title>llama.cpp Unsloth mix GGUF drafter (DSpark ON — 6/6 hosts negative) · RTX Spark · llama.cpp: 17.1 tok/s 0.45× vs 37.8 (13.4% acc)</title></path>
-<text x="259.1" y="437.5" font-size="12" fill="#f0efec" font-weight="600">17.1 tok/s</text>
-<text x="341.5" y="437.5" font-size="11" fill="#898781">0.45× vs 37.8 (13.4% acc)</text>
-<text x="24" y="463.5" font-size="12" fill="#c3c2b7">M3 Ultra · llama.cpp (Metal)</text>
-<path d="M232.88,452 H245.96 Q249.96,452 249.96,456 V462 Q249.96,466 245.96,466 H232.88 Z" fill="#d95926"><title>llama.cpp Unsloth mix GGUF drafter (DSpark ON — 6/6 hosts negative) · M3 Ultra · llama.cpp (Metal): 16.0 tok/s 0.58× vs 27.7 (7.1% acc)</title></path>
-<text x="257.96" y="463.5" font-size="12" fill="#f0efec" font-weight="600">16.0 tok/s</text>
-<text x="340.36" y="463.5" font-size="11" fill="#898781">0.58× vs 27.7 (7.1% acc)</text>
-<line x1="232.88" y1="318" x2="232.88" y2="470" stroke="#383835" stroke-width="1"/>
-<text x="420" y="494" font-size="11" fill="#898781" text-anchor="middle">Decode throughput with DSpark enabled (tok/s)</text>
-<text x="24" y="520" font-size="11" fill="#898781">*Caveat: vLLM/SGLang Track J ran raw NATO-filler completions that looped on 1-word tokens, inflating acceptance (upper</text>
-<text x="24" y="536" font-size="11" fill="#898781">bound, high variance).</text>
-<text x="24" y="552" font-size="11" fill="#898781">†Strata native bench (BEAM-W4 TREE-6) is bit-exact (256/256) on non-degenerate text; Strata v0.2.19 HTTP serve API</text>
-<text x="24" y="568" font-size="11" fill="#898781">does not engage DSpark (1.00×).</text>
+<text x="24" y="335" font-size="13" fill="#f0efec" font-weight="600">llama.cpp Unsloth mix GGUF drafter (DSpark ON — 7/7 hosts negative)</text>
+<text x="24" y="359.5" font-size="12" fill="#c3c2b7">RTX PRO 6000 · llama.cpp</text>
+<path d="M232.88,348 H282.49 Q286.49,348 286.49,352 V358 Q286.49,362 282.49,362 H232.88 Z" fill="#e66767"><title>llama.cpp Unsloth mix GGUF drafter (DSpark ON — 7/7 hosts negative) · RTX PRO 6000 · llama.cpp: 50.2 tok/s 0.58× vs 87.1 (6.0% acc)</title></path>
+<text x="294.49" y="359.5" font-size="12" fill="#f0efec" font-weight="600">50.2 tok/s</text>
+<text x="376.89" y="359.5" font-size="11" fill="#898781">0.58× vs 87.1 (6.0% acc)</text>
+<text x="24" y="385.5" font-size="12" fill="#c3c2b7">RTX 5090 · llama.cpp</text>
+<path d="M232.88,374 H276.29 Q280.29,374 280.29,378 V384 Q280.29,388 276.29,388 H232.88 Z" fill="#e66767"><title>llama.cpp Unsloth mix GGUF drafter (DSpark ON — 7/7 hosts negative) · RTX 5090 · llama.cpp: 44.4 tok/s 0.54× vs 82.7 (7.5% acc)</title></path>
+<text x="288.29" y="385.5" font-size="12" fill="#f0efec" font-weight="600">44.4 tok/s</text>
+<text x="370.69" y="385.5" font-size="11" fill="#898781">0.54× vs 82.7 (7.5% acc)</text>
+<text x="24" y="411.5" font-size="12" fill="#c3c2b7">M4 Max · llama.cpp (Metal)</text>
+<path d="M232.88,400 H248.63 Q252.63,400 252.63,404 V410 Q252.63,414 248.63,414 H232.88 Z" fill="#d95926"><title>llama.cpp Unsloth mix GGUF drafter (DSpark ON — 7/7 hosts negative) · M4 Max · llama.cpp (Metal): 18.5 tok/s 0.57× vs 32.6 (10.1% acc)</title></path>
+<text x="260.63" y="411.5" font-size="12" fill="#f0efec" font-weight="600">18.5 tok/s</text>
+<text x="343.03" y="411.5" font-size="11" fill="#898781">0.57× vs 32.6 (10.1% acc)</text>
+<text x="24" y="437.5" font-size="12" fill="#c3c2b7">DGX Spark · llama.cpp</text>
+<path d="M232.88,426 H248.05 Q252.05,426 252.05,430 V436 Q252.05,440 248.05,440 H232.88 Z" fill="#d95926"><title>llama.cpp Unsloth mix GGUF drafter (DSpark ON — 7/7 hosts negative) · DGX Spark · llama.cpp: 18.0 tok/s 0.46× vs 39.0 (8.3% acc)</title></path>
+<text x="260.05" y="437.5" font-size="12" fill="#f0efec" font-weight="600">18.0 tok/s</text>
+<text x="342.45" y="437.5" font-size="11" fill="#898781">0.46× vs 39.0 (8.3% acc)</text>
+<text x="24" y="463.5" font-size="12" fill="#c3c2b7">M5 Max · llama.cpp (Metal)</text>
+<path d="M232.88,452 H247.82 Q251.82,452 251.82,456 V462 Q251.82,466 247.82,466 H232.88 Z" fill="#d95926"><title>llama.cpp Unsloth mix GGUF drafter (DSpark ON — 7/7 hosts negative) · M5 Max · llama.cpp (Metal): 17.7 tok/s 0.47× vs 37.6 (6.7% acc)</title></path>
+<text x="259.82" y="463.5" font-size="12" fill="#f0efec" font-weight="600">17.7 tok/s</text>
+<text x="342.22" y="463.5" font-size="11" fill="#898781">0.47× vs 37.6 (6.7% acc)</text>
+<text x="24" y="489.5" font-size="12" fill="#c3c2b7">RTX Spark · llama.cpp</text>
+<path d="M232.88,478 H247.1 Q251.1,478 251.1,482 V488 Q251.1,492 247.1,492 H232.88 Z" fill="#d95926"><title>llama.cpp Unsloth mix GGUF drafter (DSpark ON — 7/7 hosts negative) · RTX Spark · llama.cpp: 17.1 tok/s 0.45× vs 37.8 (13.4% acc)</title></path>
+<text x="259.1" y="489.5" font-size="12" fill="#f0efec" font-weight="600">17.1 tok/s</text>
+<text x="341.5" y="489.5" font-size="11" fill="#898781">0.45× vs 37.8 (13.4% acc)</text>
+<text x="24" y="515.5" font-size="12" fill="#c3c2b7">M3 Ultra · llama.cpp (Metal)</text>
+<path d="M232.88,504 H245.96 Q249.96,504 249.96,508 V514 Q249.96,518 245.96,518 H232.88 Z" fill="#d95926"><title>llama.cpp Unsloth mix GGUF drafter (DSpark ON — 7/7 hosts negative) · M3 Ultra · llama.cpp (Metal): 16.0 tok/s 0.58× vs 27.7 (7.1% acc)</title></path>
+<text x="257.96" y="515.5" font-size="12" fill="#f0efec" font-weight="600">16.0 tok/s</text>
+<text x="340.36" y="515.5" font-size="11" fill="#898781">0.58× vs 27.7 (7.1% acc)</text>
+<line x1="232.88" y1="344" x2="232.88" y2="522" stroke="#383835" stroke-width="1"/>
+<text x="420" y="546" font-size="11" fill="#898781" text-anchor="middle">Decode throughput with DSpark enabled (tok/s)</text>
+<text x="24" y="572" font-size="11" fill="#898781">*Caveat: vLLM/SGLang Track J ran raw NATO-filler completions that looped on 1-word tokens, inflating acceptance (upper</text>
+<text x="24" y="588" font-size="11" fill="#898781">bound, high variance).</text>
+<text x="24" y="604" font-size="11" fill="#898781">†Strata native bench (BEAM-W4 TREE-6) is bit-exact (256/256) on non-degenerate text; Strata v0.2.19 HTTP serve API</text>
+<text x="24" y="620" font-size="11" fill="#898781">does not engage DSpark (1.00×).</text>
 </svg>

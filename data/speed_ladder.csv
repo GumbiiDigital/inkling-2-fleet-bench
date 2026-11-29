@@ -56,3 +56,7 @@ m4-max,M4 Max,llama.cpp (Metal),Q4_K_XL,512,33.0,273.7,0.51
 m4-max,M4 Max,llama.cpp (Metal),Q4_K_XL,8192,30.3,318.5,24.6
 m4-max,M4 Max,llama.cpp (Metal),Q4_K_XL,32768,26.1,187.7,172.6
 m4-max,M4 Max,llama.cpp (Metal),Q4_K_XL,131072,18.4,90.6,1442.9
+m5-max,M5 Max,llama.cpp (Metal),Q4_K_XL,512,38.89,352.3,0.4
+m5-max,M5 Max,llama.cpp (Metal),Q4_K_XL,8192,36.26,525.9,14.9
+m5-max,M5 Max,llama.cpp (Metal),Q4_K_XL,32768,30.17,267.7,121.0
+m5-max,M5 Max,llama.cpp (Metal),Q4_K_XL,131072,21.15,128.2,1019.7

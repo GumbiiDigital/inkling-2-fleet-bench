@@ -13,3 +13,4 @@ rtx-6000,RTX PRO 6000,Strata NVFP4 (#6520),141.0,140.4,140.8,140.3,0
 rtx-6000,RTX PRO 6000,Strata GGUF (#6642),88.0,158.0,96.0,127.0,0
 m3-ultra,M3 Ultra,llama.cpp (Metal),27.54,70.97,132.57,278.01,0
 m4-max,M4 Max,llama.cpp (Metal),31.57,71.41,100.45,264.1,0
+m5-max,M5 Max,llama.cpp (Metal),37.4,95.05,98.19,304.77,0

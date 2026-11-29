@@ -1,10 +1,10 @@
-# Inkling-2-Mini — 6-Machine NVIDIA Blackwell & Apple Silicon Benchmark Suite
+# Inkling-2-Mini — 7-Machine NVIDIA Blackwell & Apple Silicon Benchmark Suite
 
 **[Open the Live Interactive Dashboard →](https://gumbiidigital.github.io/inkling-2-fleet-bench/dashboard/)**
 
-Independent, reproducible, verify-gated benchmarks of Thinking Machines' **Inkling-2-Mini** (26.2B total / 3.4B active MoE, middle 12 layers looped 3×, 1M context) across **six machines** (4 NVIDIA Blackwell + 2 Apple Silicon Metal) and **four inference engines** (`llama.cpp`, `vLLM`, `SGLang`, `Strata`).
+Independent, reproducible, verify-gated benchmarks of Thinking Machines' **Inkling-2-Mini** (26.2B total / 3.4B active MoE, middle 12 layers looped 3×, 1M context) across **seven machines** (4 NVIDIA Blackwell + 3 Apple Silicon Metal) and **four inference engines** (`llama.cpp`, `vLLM`, `SGLang`, `Strata`).
 
-> **v2.0 Release (Full 6-Machine Fleet):** Adds full Apple Silicon Metal benchmarks (**Mac Studio M3 Ultra 256 GB** — Verify PASS incl. 1M & BF16 — and **M4 Max 128 GB** — Verify PASS ≤262K + all 3×1M runs completed on-box) alongside the 4 NVIDIA Blackwell systems.
+> **v2.1 Release (Full 7-Machine Fleet):** Adds **Apple M5 Max 128 GB** (Metal, Verify PASS ≤262K; 1M deferred per owner choice) alongside **Mac Studio M3 Ultra 256 GB** (Verify PASS incl. 1M & BF16), **M4 Max 128 GB** (Verify PASS ≤262K + all 3×1M runs archived), and the 4 NVIDIA Blackwell systems.
 
 ---
 
@@ -28,6 +28,7 @@ Independent, reproducible, verify-gated benchmarks of Thinking Machines' **Inkli
 | **RTX 5090** | GeForce RTX 5090 (`sm_120`) | 32 GB GDDR7 | Linux x86_64, CUDA 12.8 | `llama.cpp` (all-GPU through 256K) | [Full Report](reports/rtx-5090-llamacpp.md) |
 | **Mac Studio M3 Ultra** | Apple M3 Ultra (Metal) | 256 GB Unified (~800 GB/s) | macOS 27.2.1 (arm64) | `llama.cpp` Metal (Q4/IQ4/Q8/BF16, 1M PASS) | [Full Report](reports/m3-ultra-256gb-metal.md) |
 | **M4 Max** | Apple M4 Max (Metal) | 128 GB Unified (~546 GB/s) | macOS 27.2.1 (arm64) | `llama.cpp` Metal (Q4/IQ4/Q8/BF16, 3×1M archived) | [Full Report](reports/m4-max-128gb-metal.md) |
+| **M5 Max** | Apple M5 Max (Metal, 18c) | 128 GB Unified | macOS (arm64) | `llama.cpp` Metal (Q4/IQ4/Q8/BF16, ≤262K PASS) | [Full Report](reports/m5-max-128gb-metal.md) |
 
 ---
 
@@ -52,6 +53,9 @@ Median of 3 runs, plain decode (no speculation):
 | **DGX Spark** | SGLang | `NVFP4` | 37.9 | 35.5 | 31.6 | 22.2 | 50.7 s |
 | **DGX Spark** | llama.cpp | `Q4_K_XL` | 38.5 | 32.9 | 28.7 | 19.6 | 363.6 s |
 | **RTX Spark** | llama.cpp | `Q4_K_XL` | 36.3 | 31.7 | 28.3 | 20.4 | 385.1 s |
+| **M5 Max** | llama.cpp (Metal) | `Q4_K_XL` | 38.9 | 36.3 | 30.2 | 21.2 | 1,019.7 s |
+| **M4 Max** | llama.cpp (Metal) | `Q4_K_XL` | 33.0 | 30.3 | 26.1 | 18.4 | 1,442.9 s |
+| **M3 Ultra** | llama.cpp (Metal) | `Q4_K_XL` | 27.9 | 26.4 | 24.9 | 21.0 | 935.4 s |
 
 *\*Strata SQ-20 @128K raw runs were `[94.98, 105.02, 41.65]` (median 95.0, one slow outlier).*
 
@@ -110,10 +114,10 @@ Median of 3 runs, plain decode (no speculation):
   <img alt="M3 Ultra 256GB vs M4 Max 128GB Metal precision and long-context comparison" src="charts/08-apple-silicon-deep-dive-light.svg">
 </picture>
 
-- **Q4_K_XL crossover at long context:** On identical `llama.cpp` weights, the NVIDIA Sparks lead at 512 ctx (`38.5` / `36.3` vs M4 Max `33.0` / M3 Ultra `27.9 tok/s`), but **M3 Ultra (`21.0 tok/s`) overtakes both Sparks (`19.6` / `20.4`) and M4 Max (`18.4`) at 128K** as KV-cache bandwidth dominates.
-- **Full-precision BF16 win for Apple Silicon:** Both Macs (**M4 Max `26.5`** / **M3 Ultra `25.6`** @512; **M3 Ultra `23.1`** @32K) beat both NVIDIA Sparks (**`19.9–20.6`** @512; **`16.7–17.6`** @32K) by **+25% to +39%**.
-- **Prefill stays an NVIDIA strength:** At 128K `llama.cpp`, DGX Spark prefills in `364 s` vs M3 Ultra `935 s` vs M4 Max `1,443 s` (and `51–63 s` on native Spark `vLLM`/`SGLang`). At 1M context, M3 Ultra completed all 3 runs in ~12.5 h/run (`23.1 tok/s` prefill, `5.6 tok/s` decode, `0/3` chat, `1/3` found in reasoning); M4 Max completed all 3 runs on-box in `18.2 / 18.8 / 28.2 h` (`3.0–3.6 tok/s` decode).
-- **Fleet-wide `llama.cpp` DSpark confirmation (6/6 hosts):** Both Macs confirm the exact same `llama.cpp` GGUF drafter slowdown (M3 Ultra `0.58×`, M4 Max `0.57×`).
+- **M5 Max sweeps unified-memory `llama.cpp` decode:** On identical `llama.cpp Q4_K_XL` weights, **M5 Max 128 GB** beats both NVIDIA Sparks (`38.9` vs `38.5` / `36.3` @512; `36.3` vs `32.9` / `31.7` @8K; `30.2` vs `28.7` / `28.3` @32K; `21.2` vs `19.6` / `20.4` @128K) and becomes the first Mac past **40 tok/s** on `IQ4_NL` (**`40.2 tok/s`** @512, **`34.0 tok/s`** @32K). At 128K, **M3 Ultra (`21.0 tok/s`)** also overtakes both Sparks.
+- **Full-precision BF16 sweep for Apple Silicon:** All three Macs (**M5 Max `29.9` / `23.9`**, **M4 Max `26.5` / `20.6`**, **M3 Ultra `25.6` / `23.1`** @512 / @32K) beat both NVIDIA Sparks (**`19.9–20.6`** @512; **`16.7–17.6`** @32K) by **+24% to +50%**.
+- **Prefill and native engines stay an NVIDIA strength:** At 128K `llama.cpp`, DGX Spark prefills in `364 s` vs M3 Ultra `935 s` vs M5 Max `1,020 s` vs M4 Max `1,443 s` (and `51–63 s` on native Spark `vLLM`/`SGLang`). At 1M context, M3 Ultra completed all 3 runs in ~12.5 h/run (`23.1 tok/s` prefill, `5.6 tok/s` decode, `0/3` chat); M4 Max completed all 3 runs on-box in `18.2 / 18.8 / 28.2 h` (`3.0–3.6 tok/s` decode); M5 Max 1M is deferred per owner choice.
+- **Fleet-wide `llama.cpp` DSpark confirmation (7/7 hosts):** All three Macs confirm the exact same `llama.cpp` GGUF drafter slowdown (M5 Max `0.47×`, M3 Ultra `0.58×`, M4 Max `0.57×`).
 
 ---
 
@@ -129,7 +133,7 @@ Before sharing this dataset, we ran an adversarial raw-JSON and harness-code aud
 6. **1M-context assistant-prefill proof is a narrow KV-retention diagnostic:** Tested on 1 box (`DGX Spark`), 1 engine (`vLLM max-bf16`), 1 depth (`0.5`), synthetic NATO haystack, forced 4-word assistant prefix (`"The hidden code is"`), `n=3`, ~25.5 min/run. It proves the 1M KV state retains the needle when the broken reasoning loop is bypassed—not general-purpose 1M reasoning. (Raw forced-prefix Arm B hallucinated `3X7-5778`.)
 7. **Small eval sample sizes & default sampling temperature:** Track C (`20` math + `10` code items) did not pass `temperature=0.0`, so engines used default sampling temperature (explaining ±1–3 item math drift across runs). Track G Vision (`8` synthetic 128×128 squares, all expected `"8"`, substring check) is strictly a **multimodal wiring smoke check**, not a vision capability benchmark.
 8. **Different weights, OSes, and blocked cells:** Cross-engine comparisons are "recommended ecosystem stacks" (`Q4_K_XL` vs `NVFP4` vs `SQ-20`); only `Strata #6642` vs `llama.cpp IQ4_NL` ran the exact same `.gguf` file (and `#6642` truncated early at ~52 tok/req in Track E). RTX Spark H2H ran inside WSL2 (missing `nvidia-smi` power/temp, SGLang `mem-fraction-static 0.95` vs DGX Spark `0.75`). RTX 5090 BF16 is blocked by an `sm_120` VMM partial-offload corruption bug; Strata SQ-20 OOMs at 267K on the 1M prompt.
-9. **Apple Silicon notes (v2.0):** Both Macs ran `llama.cpp` Metal only (no `vLLM`/`SGLang`/`Strata` on macOS) and have no `sudo powermetrics` wattage telemetry (`pmset -g therm` remained `nominal` with flat 30-min soak throughput). On M4 Max (`m41`), all 3 × 1M runs completed on-box (`18.22 h`, `18.80 h`, `28.17 h`; Run 3 JSON + full 3-run server log archived), while a control-host reboot during Run 3 dropped the in-memory Run 1–2 chat bodies before `needle.py` wrote the final point JSON; rather than re-running ~60 hours, we archived the full server log and Run 3 JSON directly.
+9. **Apple Silicon notes (v2.1):** All three Macs ran `llama.cpp` Metal only (no `vLLM`/`SGLang`/`Strata` on macOS) and have no `sudo powermetrics` wattage telemetry (`pmset -g therm` remained `nominal` across all 3 hosts). On M4 Max (`m41`), all 3 × 1M runs completed on-box (`18.22 h`, `18.80 h`, `28.17 h`; Run 3 JSON + full 3-run server log archived), while a control-host reboot during Run 3 dropped the in-memory Run 1–2 chat bodies before `needle.py` wrote the final point JSON. On **M5 Max (`m5`)**, Track H ran *after* the M6 detached-transport patch (30 s polling interval → `20 req/10m`, `2.06 tok/s`, a transport polling artifact rather than continuous soak throughput), Track B `Q4_K_XL @32K` had run variance `[25.57, 26.00, 31.45]` (median `26.0` vs Track A `30.17`), and the optional 1M rung was deferred per owner choice.
 
 ---
 
@@ -144,7 +148,7 @@ python3 scripts/build_charts.py
 
 - **[Live Interactive Dashboard](https://gumbiidigital.github.io/inkling-2-fleet-bench/dashboard/)** ([source](dashboard/index.html)) — Self-contained interactive benchmark dashboard with Light/Dark switcher & Audit Caveats tab.
 - [`data/benchmarks.json`](data/benchmarks.json) + `data/*.csv` — Single source of truth and normalized CSV tables.
-- [`charts/`](charts/) — 12 deterministic SVG charts (`-dark.svg` & `-light.svg`).
+- [`charts/`](charts/) — 16 deterministic SVG charts (`-dark.svg` & `-light.svg`).
 - [`reports/`](reports/) — Archived full verify-PASS reports from every machine.
 
 ---

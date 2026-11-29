@@ -13,3 +13,4 @@ RTX PRO 6000,Strata SQ-20 (600W),96.14,345.0,82,0.278,"2,711 reqs, zero fade"
 RTX PRO 6000,Strata NVFP4 (#6520),91.5,350.0,80,0.262,"2,569 reqs, zero fade"
 M3 Ultra,llama.cpp (Metal),24.4,,,,"Flat 3x10m, pmset nominal (no sudo for watts)"
 M4 Max,llama.cpp (Metal),27.27,,,,"Flat 3x10m, pmset nominal (no sudo for watts)"
+M5 Max,llama.cpp (Metal),,,,,pmset nominal (3x10m); raw 2.06 tok/s (20 req/10m) is non-comparable M6 30s-poll artifact

@@ -1,78 +1,111 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="840" height="652" viewBox="0 0 840 652" role="img" aria-label="M3 Ultra 256GB vs M4 Max 128GB: short-context clock speed vs long-context bandwidth Identical llama.cpp Metal harness &amp; GGUFs. M4 Max wins short contexts; M3 Ultra (~800 GB/s) pulls ahead at 32K BF16, 128K, and 1M." font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" data-x-scale="linear" data-y-scale="linear">
-<title>M3 Ultra 256GB vs M4 Max 128GB: short-context clock speed vs long-context bandwidth Identical llama.cpp Metal harness &amp; GGUFs. M4 Max wins short contexts; M3 Ultra (~800 GB/s) pulls ahead at 32K BF16, 128K, and 1M.</title>
-<rect x="0.5" y="0.5" width="839" height="651" fill="#1a1a19" rx="8" stroke="#2c2c2a" stroke-width="1"/>
-<text x="24" y="40" font-size="16" fill="#f0efec" font-weight="600">M3 Ultra 256GB vs M4 Max 128GB: short-context clock speed vs long-context bandwidth</text>
-<text x="24" y="57" font-size="12" fill="#c3c2b7">Identical llama.cpp Metal harness &amp; GGUFs. M4 Max wins short contexts; M3 Ultra (~800 GB/s) pulls ahead at</text>
-<text x="24" y="74" font-size="12" fill="#c3c2b7">32K BF16, 128K, and 1M.</text>
-<text x="24" y="105" font-size="13" fill="#f0efec" font-weight="600">Precision ladder @512 (M4 Max leads short ctx)</text>
-<text x="24" y="129.5" font-size="12" fill="#c3c2b7">M4 Max · IQ4_NL</text>
-<path d="M192.56,118 H577.36 Q581.36,118 581.36,122 V128 Q581.36,132 577.36,132 H192.56 Z" fill="#199e70"><title>Precision ladder @512 (M4 Max leads short ctx) · M4 Max · IQ4_NL: 35.2 tok/s fastest Metal</title></path>
-<text x="589.36" y="129.5" font-size="12" fill="#f0efec" font-weight="600">35.2 tok/s</text>
-<text x="671.76" y="129.5" font-size="11" fill="#898781">fastest Metal</text>
-<text x="24" y="155.5" font-size="12" fill="#c3c2b7">M4 Max · Q4_K_XL</text>
-<path d="M192.56,144 H548 Q552,144 552,148 V154 Q552,158 548,158 H192.56 Z" fill="#199e70"><title>Precision ladder @512 (M4 Max leads short ctx) · M4 Max · Q4_K_XL: 32.6 tok/s +17% vs M3U</title></path>
-<text x="560" y="155.5" font-size="12" fill="#f0efec" font-weight="600">32.6 tok/s</text>
-<text x="642.4" y="155.5" font-size="11" fill="#898781">+17% vs M3U</text>
-<text x="24" y="181.5" font-size="12" fill="#c3c2b7">M3 Ultra · IQ4_NL</text>
-<path d="M192.56,170 H521.74 Q525.74,170 525.74,174 V180 Q525.74,184 521.74,184 H192.56 Z" fill="#d95926"><title>Precision ladder @512 (M4 Max leads short ctx) · M3 Ultra · IQ4_NL: 30.2 tok/s fastest M3U</title></path>
-<text x="533.74" y="181.5" font-size="12" fill="#f0efec" font-weight="600">30.2 tok/s</text>
-<text x="616.14" y="181.5" font-size="11" fill="#898781">fastest M3U</text>
-<text x="24" y="207.5" font-size="12" fill="#c3c2b7">M4 Max · Q8_K_XL</text>
-<path d="M192.56,196 H515.56 Q519.56,196 519.56,200 V206 Q519.56,210 515.56,210 H192.56 Z" fill="#199e70"><title>Precision ladder @512 (M4 Max leads short ctx) · M4 Max · Q8_K_XL: 29.6 tok/s +12% vs M3U</title></path>
-<text x="527.56" y="207.5" font-size="12" fill="#f0efec" font-weight="600">29.6 tok/s</text>
-<text x="609.96" y="207.5" font-size="11" fill="#898781">+12% vs M3U</text>
-<text x="24" y="233.5" font-size="12" fill="#c3c2b7">M3 Ultra · Q4_K_XL</text>
-<path d="M192.56,222 H496.36 Q500.36,222 500.36,226 V232 Q500.36,236 496.36,236 H192.56 Z" fill="#d95926"><title>Precision ladder @512 (M4 Max leads short ctx) · M3 Ultra · Q4_K_XL: 27.9 tok/s baseline</title></path>
-<text x="508.36" y="233.5" font-size="12" fill="#f0efec" font-weight="600">27.9 tok/s</text>
-<text x="590.76" y="233.5" font-size="11" fill="#898781">baseline</text>
-<text x="24" y="259.5" font-size="12" fill="#c3c2b7">M3 Ultra · Q8_K_XL</text>
-<path d="M192.56,248 H481.02 Q485.02,248 485.02,252 V258 Q485.02,262 481.02,262 H192.56 Z" fill="#d95926"><title>Precision ladder @512 (M4 Max leads short ctx) · M3 Ultra · Q8_K_XL: 26.5 tok/s —</title></path>
-<text x="493.02" y="259.5" font-size="12" fill="#f0efec" font-weight="600">26.5 tok/s</text>
-<text x="575.42" y="259.5" font-size="11" fill="#898781">—</text>
-<text x="24" y="285.5" font-size="12" fill="#c3c2b7">M4 Max · BF16</text>
-<path d="M192.56,274 H480.68 Q484.68,274 484.68,278 V284 Q484.68,288 480.68,288 H192.56 Z" fill="#199e70"><title>Precision ladder @512 (M4 Max leads short ctx) · M4 Max · BF16: 26.5 tok/s +33% vs DGX</title></path>
-<text x="492.68" y="285.5" font-size="12" fill="#f0efec" font-weight="600">26.5 tok/s</text>
-<text x="575.08" y="285.5" font-size="11" fill="#898781">+33% vs DGX</text>
-<text x="24" y="311.5" font-size="12" fill="#c3c2b7">M3 Ultra · BF16</text>
-<path d="M192.56,300 H471.3 Q475.3,300 475.3,304 V310 Q475.3,314 471.3,314 H192.56 Z" fill="#d95926"><title>Precision ladder @512 (M4 Max leads short ctx) · M3 Ultra · BF16: 25.6 tok/s +29% vs DGX</title></path>
-<text x="483.3" y="311.5" font-size="12" fill="#f0efec" font-weight="600">25.6 tok/s</text>
-<text x="565.7" y="311.5" font-size="11" fill="#898781">+29% vs DGX</text>
-<line x1="192.56" y1="114" x2="192.56" y2="318" stroke="#383835" stroke-width="1"/>
-<text x="24" y="361" font-size="13" fill="#f0efec" font-weight="600">Long-context decode @32K &amp; @128K (M3 Ultra takes over)</text>
-<text x="24" y="385.5" font-size="12" fill="#c3c2b7">M4 Max · IQ4_NL @32K</text>
-<path d="M192.56,374 H577.36 Q581.36,374 581.36,378 V384 Q581.36,388 577.36,388 H192.56 Z" fill="#199e70"><title>Long-context decode @32K &amp; @128K (M3 Ultra takes over) · M4 Max · IQ4_NL @32K: 27.6 tok/s +3.5% vs M3U</title></path>
-<text x="589.36" y="385.5" font-size="12" fill="#f0efec" font-weight="600">27.6 tok/s</text>
-<text x="671.76" y="385.5" font-size="11" fill="#898781">+3.5% vs M3U</text>
-<text x="24" y="411.5" font-size="12" fill="#c3c2b7">M3 Ultra · IQ4_NL @32K</text>
-<path d="M192.56,400 H564.14 Q568.14,400 568.14,404 V410 Q568.14,414 564.14,414 H192.56 Z" fill="#d95926"><title>Long-context decode @32K &amp; @128K (M3 Ultra takes over) · M3 Ultra · IQ4_NL @32K: 26.7 tok/s fastest M3U</title></path>
-<text x="576.14" y="411.5" font-size="12" fill="#f0efec" font-weight="600">26.7 tok/s</text>
-<text x="658.54" y="411.5" font-size="11" fill="#898781">fastest M3U</text>
-<text x="24" y="437.5" font-size="12" fill="#c3c2b7">M4 Max · Q4_K_XL @32K</text>
-<path d="M192.56,426 H554.71 Q558.71,426 558.71,430 V436 Q558.71,440 554.71,440 H192.56 Z" fill="#199e70"><title>Long-context decode @32K &amp; @128K (M3 Ultra takes over) · M4 Max · Q4_K_XL @32K: 26.0 tok/s +4.2% vs M3U</title></path>
-<text x="566.71" y="437.5" font-size="12" fill="#f0efec" font-weight="600">26.0 tok/s</text>
-<text x="649.11" y="437.5" font-size="11" fill="#898781">+4.2% vs M3U</text>
-<text x="24" y="463.5" font-size="12" fill="#c3c2b7">M3 Ultra · Q4_K_XL @32K</text>
-<path d="M192.56,452 H539.8 Q543.8,452 543.8,456 V462 Q543.8,466 539.8,466 H192.56 Z" fill="#d95926"><title>Long-context decode @32K &amp; @128K (M3 Ultra takes over) · M3 Ultra · Q4_K_XL @32K: 25.0 tok/s baseline</title></path>
-<text x="551.8" y="463.5" font-size="12" fill="#f0efec" font-weight="600">25.0 tok/s</text>
-<text x="634.2" y="463.5" font-size="11" fill="#898781">baseline</text>
-<text x="24" y="489.5" font-size="12" fill="#c3c2b7">M3 Ultra · BF16 @32K</text>
-<path d="M192.56,478 H513.92 Q517.92,478 517.92,482 V488 Q517.92,492 513.92,492 H192.56 Z" fill="#d95926"><title>Long-context decode @32K &amp; @128K (M3 Ultra takes over) · M3 Ultra · BF16 @32K: 23.1 tok/s +12% vs M4 Max</title></path>
-<text x="525.92" y="489.5" font-size="12" fill="#f0efec" font-weight="600">23.1 tok/s</text>
-<text x="608.32" y="489.5" font-size="11" fill="#898781">+12% vs M4 Max</text>
-<text x="24" y="515.5" font-size="12" fill="#c3c2b7">M4 Max · BF16 @32K</text>
-<path d="M192.56,504 H478.89 Q482.89,504 482.89,508 V514 Q482.89,518 478.89,518 H192.56 Z" fill="#199e70"><title>Long-context decode @32K &amp; @128K (M3 Ultra takes over) · M4 Max · BF16 @32K: 20.6 tok/s +24% vs DGX</title></path>
-<text x="490.89" y="515.5" font-size="12" fill="#f0efec" font-weight="600">20.6 tok/s</text>
-<text x="573.29" y="515.5" font-size="11" fill="#898781">+24% vs DGX</text>
-<text x="24" y="541.5" font-size="12" fill="#c3c2b7">M3 Ultra · Q4 @128K</text>
-<path d="M192.56,530 H484.52 Q488.52,530 488.52,534 V540 Q488.52,544 484.52,544 H192.56 Z" fill="#d95926"><title>Long-context decode @32K &amp; @128K (M3 Ultra takes over) · M3 Ultra · Q4 @128K: 21.0 tok/s passes Sparks</title></path>
-<text x="496.52" y="541.5" font-size="12" fill="#f0efec" font-weight="600">21.0 tok/s</text>
-<text x="578.92" y="541.5" font-size="11" fill="#898781">passes Sparks</text>
-<text x="24" y="567.5" font-size="12" fill="#c3c2b7">M4 Max · Q4 @128K</text>
-<path d="M192.56,556 H447.38 Q451.38,556 451.38,560 V566 Q451.38,570 447.38,570 H192.56 Z" fill="#199e70"><title>Long-context decode @32K &amp; @128K (M3 Ultra takes over) · M4 Max · Q4 @128K: 18.4 tok/s −12.5% vs M3U</title></path>
-<text x="459.38" y="567.5" font-size="12" fill="#f0efec" font-weight="600">18.4 tok/s</text>
-<text x="541.78" y="567.5" font-size="11" fill="#898781">−12.5% vs M3U</text>
-<line x1="192.56" y1="370" x2="192.56" y2="574" stroke="#383835" stroke-width="1"/>
-<text x="24" y="604" font-size="11" fill="#898781">On Metal, IQ4_NL (mainline 418fe97) is the fastest quant on both Macs; BF16 beats both NVIDIA Sparks (+24% to +39%).</text>
-<text x="24" y="620" font-size="11" fill="#898781">30-min soak stayed flat with pmset nominal thermals on both Macs (M4 Max 27.3 tok/s, M3 Ultra 24.4 tok/s; no sudo for</text>
-<text x="24" y="636" font-size="11" fill="#898781">wattage).</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="876" viewBox="0 0 840 876" role="img" aria-label="Apple Silicon 3-way: M5 Max 128GB vs M4 Max 128GB vs M3 Ultra 256GB Identical llama.cpp Metal harness &amp; GGUFs. M5 Max breaks 40 tok/s on IQ4_NL and leads at every precision and context up to 128K." font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" data-x-scale="linear" data-y-scale="linear">
+<title>Apple Silicon 3-way: M5 Max 128GB vs M4 Max 128GB vs M3 Ultra 256GB Identical llama.cpp Metal harness &amp; GGUFs. M5 Max breaks 40 tok/s on IQ4_NL and leads at every precision and context up to 128K.</title>
+<rect x="0.5" y="0.5" width="839" height="875" fill="#1a1a19" rx="8" stroke="#2c2c2a" stroke-width="1"/>
+<text x="24" y="40" font-size="16" fill="#f0efec" font-weight="600">Apple Silicon 3-way: M5 Max 128GB vs M4 Max 128GB vs M3 Ultra 256GB</text>
+<text x="24" y="57" font-size="12" fill="#c3c2b7">Identical llama.cpp Metal harness &amp; GGUFs. M5 Max breaks 40 tok/s on IQ4_NL and leads at every precision and</text>
+<text x="24" y="74" font-size="12" fill="#c3c2b7">context up to 128K.</text>
+<text x="24" y="105" font-size="13" fill="#f0efec" font-weight="600">Precision ladder @512 (M5 Max sweeps every quant)</text>
+<text x="24" y="129.5" font-size="12" fill="#c3c2b7">M5 Max · IQ4_NL</text>
+<path d="M192.56,118 H583.52 Q587.52,118 587.52,122 V128 Q587.52,132 583.52,132 H192.56 Z" fill="#d55181"><title>Precision ladder @512 (M5 Max sweeps every quant) · M5 Max · IQ4_NL: 40.2 tok/s first Mac &gt;40</title></path>
+<text x="595.52" y="129.5" font-size="12" fill="#f0efec" font-weight="600">40.2 tok/s</text>
+<text x="677.92" y="129.5" font-size="11" fill="#898781">first Mac &gt;40</text>
+<text x="24" y="155.5" font-size="12" fill="#c3c2b7">M5 Max · Q4_K_XL</text>
+<path d="M192.56,144 H557.02 Q561.02,144 561.02,148 V154 Q561.02,158 557.02,158 H192.56 Z" fill="#d55181"><title>Precision ladder @512 (M5 Max sweeps every quant) · M5 Max · Q4_K_XL: 37.5 tok/s +15% vs M4</title></path>
+<text x="569.02" y="155.5" font-size="12" fill="#f0efec" font-weight="600">37.5 tok/s</text>
+<text x="651.42" y="155.5" font-size="11" fill="#898781">+15% vs M4</text>
+<text x="24" y="181.5" font-size="12" fill="#c3c2b7">M4 Max · IQ4_NL</text>
+<path d="M192.56,170 H534.35 Q538.35,170 538.35,174 V180 Q538.35,184 534.35,184 H192.56 Z" fill="#199e70"><title>Precision ladder @512 (M5 Max sweeps every quant) · M4 Max · IQ4_NL: 35.2 tok/s fastest M4</title></path>
+<text x="546.35" y="181.5" font-size="12" fill="#f0efec" font-weight="600">35.2 tok/s</text>
+<text x="628.75" y="181.5" font-size="11" fill="#898781">fastest M4</text>
+<text x="24" y="207.5" font-size="12" fill="#c3c2b7">M5 Max · Q8_K_XL</text>
+<path d="M192.56,196 H530.32 Q534.32,196 534.32,200 V206 Q534.32,210 530.32,210 H192.56 Z" fill="#d55181"><title>Precision ladder @512 (M5 Max sweeps every quant) · M5 Max · Q8_K_XL: 34.8 tok/s +18% vs M4</title></path>
+<text x="542.32" y="207.5" font-size="12" fill="#f0efec" font-weight="600">34.8 tok/s</text>
+<text x="624.72" y="207.5" font-size="11" fill="#898781">+18% vs M4</text>
+<text x="24" y="233.5" font-size="12" fill="#c3c2b7">M4 Max · Q4_K_XL</text>
+<path d="M192.56,222 H508.24 Q512.24,222 512.24,226 V232 Q512.24,236 508.24,236 H192.56 Z" fill="#199e70"><title>Precision ladder @512 (M5 Max sweeps every quant) · M4 Max · Q4_K_XL: 32.6 tok/s +17% vs M3U</title></path>
+<text x="520.24" y="233.5" font-size="12" fill="#f0efec" font-weight="600">32.6 tok/s</text>
+<text x="602.64" y="233.5" font-size="11" fill="#898781">+17% vs M3U</text>
+<text x="24" y="259.5" font-size="12" fill="#c3c2b7">M3 Ultra · IQ4_NL</text>
+<path d="M192.56,248 H484.88 Q488.88,248 488.88,252 V258 Q488.88,262 484.88,262 H192.56 Z" fill="#d95926"><title>Precision ladder @512 (M5 Max sweeps every quant) · M3 Ultra · IQ4_NL: 30.2 tok/s fastest M3U</title></path>
+<text x="496.88" y="259.5" font-size="12" fill="#f0efec" font-weight="600">30.2 tok/s</text>
+<text x="579.28" y="259.5" font-size="11" fill="#898781">fastest M3U</text>
+<text x="24" y="285.5" font-size="12" fill="#c3c2b7">M5 Max · BF16</text>
+<path d="M192.56,274 H482.03 Q486.03,274 486.03,278 V284 Q486.03,288 482.03,288 H192.56 Z" fill="#d55181"><title>Precision ladder @512 (M5 Max sweeps every quant) · M5 Max · BF16: 29.9 tok/s +50% vs DGX</title></path>
+<text x="494.03" y="285.5" font-size="12" fill="#f0efec" font-weight="600">29.9 tok/s</text>
+<text x="576.43" y="285.5" font-size="11" fill="#898781">+50% vs DGX</text>
+<text x="24" y="311.5" font-size="12" fill="#c3c2b7">M4 Max · Q8_K_XL</text>
+<path d="M192.56,300 H479.38 Q483.38,300 483.38,304 V310 Q483.38,314 479.38,314 H192.56 Z" fill="#199e70"><title>Precision ladder @512 (M5 Max sweeps every quant) · M4 Max · Q8_K_XL: 29.6 tok/s +12% vs M3U</title></path>
+<text x="491.38" y="311.5" font-size="12" fill="#f0efec" font-weight="600">29.6 tok/s</text>
+<text x="573.78" y="311.5" font-size="11" fill="#898781">+12% vs M3U</text>
+<text x="24" y="337.5" font-size="12" fill="#c3c2b7">M3 Ultra · Q4_K_XL</text>
+<path d="M192.56,326 H462.3 Q466.3,326 466.3,330 V336 Q466.3,340 462.3,340 H192.56 Z" fill="#d95926"><title>Precision ladder @512 (M5 Max sweeps every quant) · M3 Ultra · Q4_K_XL: 27.9 tok/s baseline</title></path>
+<text x="474.3" y="337.5" font-size="12" fill="#f0efec" font-weight="600">27.9 tok/s</text>
+<text x="556.7" y="337.5" font-size="11" fill="#898781">baseline</text>
+<text x="24" y="363.5" font-size="12" fill="#c3c2b7">M3 Ultra · Q8_K_XL</text>
+<path d="M192.56,352 H448.66 Q452.66,352 452.66,356 V362 Q452.66,366 448.66,366 H192.56 Z" fill="#d95926"><title>Precision ladder @512 (M5 Max sweeps every quant) · M3 Ultra · Q8_K_XL: 26.5 tok/s —</title></path>
+<text x="460.66" y="363.5" font-size="12" fill="#f0efec" font-weight="600">26.5 tok/s</text>
+<text x="543.06" y="363.5" font-size="11" fill="#898781">—</text>
+<text x="24" y="389.5" font-size="12" fill="#c3c2b7">M4 Max · BF16</text>
+<path d="M192.56,378 H448.37 Q452.37,378 452.37,382 V388 Q452.37,392 448.37,392 H192.56 Z" fill="#199e70"><title>Precision ladder @512 (M5 Max sweeps every quant) · M4 Max · BF16: 26.5 tok/s +33% vs DGX</title></path>
+<text x="460.37" y="389.5" font-size="12" fill="#f0efec" font-weight="600">26.5 tok/s</text>
+<text x="542.77" y="389.5" font-size="11" fill="#898781">+33% vs DGX</text>
+<text x="24" y="415.5" font-size="12" fill="#c3c2b7">M3 Ultra · BF16</text>
+<path d="M192.56,404 H440.02 Q444.02,404 444.02,408 V414 Q444.02,418 440.02,418 H192.56 Z" fill="#d95926"><title>Precision ladder @512 (M5 Max sweeps every quant) · M3 Ultra · BF16: 25.6 tok/s +29% vs DGX</title></path>
+<text x="452.02" y="415.5" font-size="12" fill="#f0efec" font-weight="600">25.6 tok/s</text>
+<text x="534.42" y="415.5" font-size="11" fill="#898781">+29% vs DGX</text>
+<line x1="192.56" y1="114" x2="192.56" y2="422" stroke="#383835" stroke-width="1"/>
+<text x="24" y="465" font-size="13" fill="#f0efec" font-weight="600">Long-context decode @32K &amp; @128K (M5 Max holds #1)</text>
+<text x="24" y="489.5" font-size="12" fill="#c3c2b7">M5 Max · IQ4_NL @32K</text>
+<path d="M192.56,478 H583.52 Q587.52,478 587.52,482 V488 Q587.52,492 583.52,492 H192.56 Z" fill="#d55181"><title>Long-context decode @32K &amp; @128K (M5 Max holds #1) · M5 Max · IQ4_NL @32K: 34.0 tok/s +23% vs M4</title></path>
+<text x="595.52" y="489.5" font-size="12" fill="#f0efec" font-weight="600">34.0 tok/s</text>
+<text x="677.92" y="489.5" font-size="11" fill="#898781">+23% vs M4</text>
+<text x="24" y="515.5" font-size="12" fill="#c3c2b7">M4 Max · IQ4_NL @32K</text>
+<path d="M192.56,504 H509.36 Q513.36,504 513.36,508 V514 Q513.36,518 509.36,518 H192.56 Z" fill="#199e70"><title>Long-context decode @32K &amp; @128K (M5 Max holds #1) · M4 Max · IQ4_NL @32K: 27.6 tok/s +3.5% vs M3U</title></path>
+<text x="521.36" y="515.5" font-size="12" fill="#f0efec" font-weight="600">27.6 tok/s</text>
+<text x="603.76" y="515.5" font-size="11" fill="#898781">+3.5% vs M3U</text>
+<text x="24" y="541.5" font-size="12" fill="#c3c2b7">M5 Max · Q8_K_XL @32K</text>
+<path d="M192.56,530 H509.01 Q513.01,530 513.01,534 V540 Q513.01,544 509.01,544 H192.56 Z" fill="#d55181"><title>Long-context decode @32K &amp; @128K (M5 Max holds #1) · M5 Max · Q8_K_XL @32K: 27.6 tok/s +15% vs M3U</title></path>
+<text x="521.01" y="541.5" font-size="12" fill="#f0efec" font-weight="600">27.6 tok/s</text>
+<text x="603.41" y="541.5" font-size="11" fill="#898781">+15% vs M3U</text>
+<text x="24" y="567.5" font-size="12" fill="#c3c2b7">M3 Ultra · IQ4_NL @32K</text>
+<path d="M192.56,556 H498.45 Q502.45,556 502.45,560 V566 Q502.45,570 498.45,570 H192.56 Z" fill="#d95926"><title>Long-context decode @32K &amp; @128K (M5 Max holds #1) · M3 Ultra · IQ4_NL @32K: 26.7 tok/s fastest M3U</title></path>
+<text x="510.45" y="567.5" font-size="12" fill="#f0efec" font-weight="600">26.7 tok/s</text>
+<text x="592.85" y="567.5" font-size="11" fill="#898781">fastest M3U</text>
+<text x="24" y="593.5" font-size="12" fill="#c3c2b7">M4 Max · Q4_K_XL @32K</text>
+<path d="M192.56,582 H490.67 Q494.67,582 494.67,586 V592 Q494.67,596 490.67,596 H192.56 Z" fill="#199e70"><title>Long-context decode @32K &amp; @128K (M5 Max holds #1) · M4 Max · Q4_K_XL @32K: 26.0 tok/s ties M5 B*</title></path>
+<text x="502.67" y="593.5" font-size="12" fill="#f0efec" font-weight="600">26.0 tok/s</text>
+<text x="585.07" y="593.5" font-size="11" fill="#898781">ties M5 B*</text>
+<text x="24" y="619.5" font-size="12" fill="#c3c2b7">M5 Max · Q4_K_XL @32K*</text>
+<path d="M192.56,608 H490.32 Q494.32,608 494.32,612 V618 Q494.32,622 490.32,622 H192.56 Z" fill="#d55181"><title>Long-context decode @32K &amp; @128K (M5 Max holds #1) · M5 Max · Q4_K_XL @32K*: 26.0 tok/s Track A: 30.2</title></path>
+<text x="502.32" y="619.5" font-size="12" fill="#f0efec" font-weight="600">26.0 tok/s</text>
+<text x="584.72" y="619.5" font-size="11" fill="#898781">Track A: 30.2</text>
+<text x="24" y="645.5" font-size="12" fill="#c3c2b7">M3 Ultra · Q4_K_XL @32K</text>
+<path d="M192.56,634 H478.37 Q482.37,634 482.37,638 V644 Q482.37,648 478.37,648 H192.56 Z" fill="#d95926"><title>Long-context decode @32K &amp; @128K (M5 Max holds #1) · M3 Ultra · Q4_K_XL @32K: 25.0 tok/s baseline</title></path>
+<text x="490.37" y="645.5" font-size="12" fill="#f0efec" font-weight="600">25.0 tok/s</text>
+<text x="572.77" y="645.5" font-size="11" fill="#898781">baseline</text>
+<text x="24" y="671.5" font-size="12" fill="#c3c2b7">M5 Max · BF16 @32K</text>
+<path d="M192.56,660 H465.95 Q469.95,660 469.95,664 V670 Q469.95,674 465.95,674 H192.56 Z" fill="#d55181"><title>Long-context decode @32K &amp; @128K (M5 Max holds #1) · M5 Max · BF16 @32K: 23.9 tok/s +43% vs DGX</title></path>
+<text x="477.95" y="671.5" font-size="12" fill="#f0efec" font-weight="600">23.9 tok/s</text>
+<text x="560.35" y="671.5" font-size="11" fill="#898781">+43% vs DGX</text>
+<text x="24" y="697.5" font-size="12" fill="#c3c2b7">M3 Ultra · BF16 @32K</text>
+<path d="M192.56,686 H457.01 Q461.01,686 461.01,690 V696 Q461.01,700 457.01,700 H192.56 Z" fill="#d95926"><title>Long-context decode @32K &amp; @128K (M5 Max holds #1) · M3 Ultra · BF16 @32K: 23.1 tok/s +39% vs DGX</title></path>
+<text x="469.01" y="697.5" font-size="12" fill="#f0efec" font-weight="600">23.1 tok/s</text>
+<text x="551.41" y="697.5" font-size="11" fill="#898781">+39% vs DGX</text>
+<text x="24" y="723.5" font-size="12" fill="#c3c2b7">M5 Max · Q4 @128K</text>
+<path d="M192.56,712 H434.03 Q438.03,712 438.03,716 V722 Q438.03,726 434.03,726 H192.56 Z" fill="#d55181"><title>Long-context decode @32K &amp; @128K (M5 Max holds #1) · M5 Max · Q4 @128K: 21.2 tok/s #1 unified</title></path>
+<text x="446.03" y="723.5" font-size="12" fill="#f0efec" font-weight="600">21.2 tok/s</text>
+<text x="528.43" y="723.5" font-size="11" fill="#898781">#1 unified</text>
+<text x="24" y="749.5" font-size="12" fill="#c3c2b7">M3 Ultra · Q4 @128K</text>
+<path d="M192.56,738 H432.76 Q436.76,738 436.76,742 V748 Q436.76,752 432.76,752 H192.56 Z" fill="#d95926"><title>Long-context decode @32K &amp; @128K (M5 Max holds #1) · M3 Ultra · Q4 @128K: 21.0 tok/s passes Sparks</title></path>
+<text x="444.76" y="749.5" font-size="12" fill="#f0efec" font-weight="600">21.0 tok/s</text>
+<text x="527.16" y="749.5" font-size="11" fill="#898781">passes Sparks</text>
+<text x="24" y="775.5" font-size="12" fill="#c3c2b7">M4 Max · Q4 @128K</text>
+<path d="M192.56,764 H402.11 Q406.11,764 406.11,768 V774 Q406.11,778 402.11,778 H192.56 Z" fill="#199e70"><title>Long-context decode @32K &amp; @128K (M5 Max holds #1) · M4 Max · Q4 @128K: 18.4 tok/s −13% vs M5</title></path>
+<text x="414.11" y="775.5" font-size="12" fill="#f0efec" font-weight="600">18.4 tok/s</text>
+<text x="496.51" y="775.5" font-size="11" fill="#898781">−13% vs M5</text>
+<line x1="192.56" y1="474" x2="192.56" y2="782" stroke="#383835" stroke-width="1"/>
+<text x="24" y="812" font-size="11" fill="#898781">*M5 Max Track B Q4_K_XL @32K runs were [25.57, 26.00, 31.45] (median 26.0); Track A Q4_K_XL @32K median was 30.17</text>
+<text x="24" y="828" font-size="11" fill="#898781">tok/s.</text>
+<text x="24" y="844" font-size="11" fill="#898781">Short prefill @512 (Track B): M5 Max 741–805 tok/s vs M3 Ultra 544–579 vs M4 Max 471–496. M3 Ultra retains a slight</text>
+<text x="24" y="860" font-size="11" fill="#898781">prefill edge at 128K (140 vs 128).</text>
 </svg>

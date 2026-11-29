@@ -1,83 +1,99 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="840" height="764" viewBox="0 0 840 764" role="img" aria-label="Apple Silicon Metal vs NVIDIA Unified-Memory Sparks (same llama.cpp engine) Identical GGUF weights and harness. Sparks win short-ctx Q4 and prefill; Apple Silicon's memory bandwidth wins BF16 and 128K decode." font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" data-x-scale="linear" data-y-scale="linear">
-<title>Apple Silicon Metal vs NVIDIA Unified-Memory Sparks (same llama.cpp engine) Identical GGUF weights and harness. Sparks win short-ctx Q4 and prefill; Apple Silicon's memory bandwidth wins BF16 and 128K decode.</title>
-<rect x="0.5" y="0.5" width="839" height="763" fill="#1a1a19" rx="8" stroke="#2c2c2a" stroke-width="1"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="868" viewBox="0 0 840 868" role="img" aria-label="Apple Silicon Metal vs NVIDIA Unified-Memory Sparks (same llama.cpp engine) Identical GGUF weights and harness. M5 Max beats both NVIDIA Sparks on llama.cpp Q4 &amp; BF16 decode; NVIDIA still dominates prefill &amp; native engines." font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" data-x-scale="linear" data-y-scale="linear">
+<title>Apple Silicon Metal vs NVIDIA Unified-Memory Sparks (same llama.cpp engine) Identical GGUF weights and harness. M5 Max beats both NVIDIA Sparks on llama.cpp Q4 &amp; BF16 decode; NVIDIA still dominates prefill &amp; native engines.</title>
+<rect x="0.5" y="0.5" width="839" height="867" fill="#1a1a19" rx="8" stroke="#2c2c2a" stroke-width="1"/>
 <text x="24" y="40" font-size="16" fill="#f0efec" font-weight="600">Apple Silicon Metal vs NVIDIA Unified-Memory Sparks (same llama.cpp engine)</text>
-<text x="24" y="57" font-size="12" fill="#c3c2b7">Identical GGUF weights and harness. Sparks win short-ctx Q4 and prefill; Apple Silicon's memory bandwidth</text>
-<text x="24" y="74" font-size="12" fill="#c3c2b7">wins BF16 and 128K decode.</text>
+<text x="24" y="57" font-size="12" fill="#c3c2b7">Identical GGUF weights and harness. M5 Max beats both NVIDIA Sparks on llama.cpp Q4 &amp; BF16 decode; NVIDIA</text>
+<text x="24" y="74" font-size="12" fill="#c3c2b7">still dominates prefill &amp; native engines.</text>
 <text x="24" y="105" font-size="13" fill="#f0efec" font-weight="600">llama.cpp Q4_K_XL decode @512 (same engine)</text>
-<text x="24" y="129.5" font-size="12" fill="#c3c2b7">DGX Spark (GB10, CUDA)</text>
-<path d="M185.84,118 H577.36 Q581.36,118 581.36,122 V128 Q581.36,132 577.36,132 H185.84 Z" fill="#3987e5"><title>llama.cpp Q4_K_XL decode @512 (same engine) · DGX Spark (GB10, CUDA): 38.5 tok/s 1.38× M3U</title></path>
-<text x="589.36" y="129.5" font-size="12" fill="#f0efec" font-weight="600">38.5 tok/s</text>
-<text x="671.76" y="129.5" font-size="11" fill="#898781">1.38× M3U</text>
-<text x="24" y="155.5" font-size="12" fill="#c3c2b7">RTX Spark (N1X, CUDA)</text>
-<path d="M185.84,144 H554.57 Q558.57,144 558.57,148 V154 Q558.57,158 554.57,158 H185.84 Z" fill="#9085e9"><title>llama.cpp Q4_K_XL decode @512 (same engine) · RTX Spark (N1X, CUDA): 36.3 tok/s 1.30× M3U</title></path>
-<text x="566.57" y="155.5" font-size="12" fill="#f0efec" font-weight="600">36.3 tok/s</text>
-<text x="648.97" y="155.5" font-size="11" fill="#898781">1.30× M3U</text>
-<text x="24" y="181.5" font-size="12" fill="#c3c2b7">M4 Max 128GB (Metal)</text>
-<path d="M185.84,170 H520.59 Q524.59,170 524.59,174 V180 Q524.59,184 520.59,184 H185.84 Z" fill="#199e70"><title>llama.cpp Q4_K_XL decode @512 (same engine) · M4 Max 128GB (Metal): 33.0 tok/s 1.18× M3U</title></path>
-<text x="532.59" y="181.5" font-size="12" fill="#f0efec" font-weight="600">33.0 tok/s</text>
-<text x="614.99" y="181.5" font-size="11" fill="#898781">1.18× M3U</text>
-<text x="24" y="207.5" font-size="12" fill="#c3c2b7">M3 Ultra 256GB (Metal)</text>
-<path d="M185.84,196 H467.83 Q471.83,196 471.83,200 V206 Q471.83,210 467.83,210 H185.84 Z" fill="#d95926"><title>llama.cpp Q4_K_XL decode @512 (same engine) · M3 Ultra 256GB (Metal): 27.9 tok/s baseline</title></path>
-<text x="479.83" y="207.5" font-size="12" fill="#f0efec" font-weight="600">27.9 tok/s</text>
-<text x="562.23" y="207.5" font-size="11" fill="#898781">baseline</text>
-<line x1="185.84" y1="114" x2="185.84" y2="214" stroke="#383835" stroke-width="1"/>
-<text x="24" y="257" font-size="13" fill="#f0efec" font-weight="600">llama.cpp Q4_K_XL decode @128K (crossover!)</text>
-<text x="24" y="281.5" font-size="12" fill="#c3c2b7">M3 Ultra 256GB (Metal)</text>
-<path d="M185.84,270 H577.36 Q581.36,270 581.36,274 V280 Q581.36,284 577.36,284 H185.84 Z" fill="#d95926"><title>llama.cpp Q4_K_XL decode @128K (crossover!) · M3 Ultra 256GB (Metal): 21.0 tok/s passes Sparks!</title></path>
-<text x="589.36" y="281.5" font-size="12" fill="#f0efec" font-weight="600">21.0 tok/s</text>
-<text x="671.76" y="281.5" font-size="11" fill="#898781">passes Sparks!</text>
-<text x="24" y="307.5" font-size="12" fill="#c3c2b7">RTX Spark (N1X, CUDA)</text>
-<path d="M185.84,296 H564.77 Q568.77,296 568.77,300 V306 Q568.77,310 564.77,310 H185.84 Z" fill="#9085e9"><title>llama.cpp Q4_K_XL decode @128K (crossover!) · RTX Spark (N1X, CUDA): 20.4 tok/s −3.2% vs M3U</title></path>
-<text x="576.77" y="307.5" font-size="12" fill="#f0efec" font-weight="600">20.4 tok/s</text>
-<text x="659.17" y="307.5" font-size="11" fill="#898781">−3.2% vs M3U</text>
-<text x="24" y="333.5" font-size="12" fill="#c3c2b7">DGX Spark (GB10, CUDA)</text>
-<path d="M185.84,322 H550.1 Q554.1,322 554.1,326 V332 Q554.1,336 550.1,336 H185.84 Z" fill="#3987e5"><title>llama.cpp Q4_K_XL decode @128K (crossover!) · DGX Spark (GB10, CUDA): 19.6 tok/s −6.9% vs M3U</title></path>
-<text x="562.1" y="333.5" font-size="12" fill="#f0efec" font-weight="600">19.6 tok/s</text>
-<text x="644.5" y="333.5" font-size="11" fill="#898781">−6.9% vs M3U</text>
-<text x="24" y="359.5" font-size="12" fill="#c3c2b7">M4 Max 128GB (Metal)</text>
-<path d="M185.84,348 H527.73 Q531.73,348 531.73,352 V358 Q531.73,362 527.73,362 H185.84 Z" fill="#199e70"><title>llama.cpp Q4_K_XL decode @128K (crossover!) · M4 Max 128GB (Metal): 18.4 tok/s −12.5% vs M3U</title></path>
-<text x="539.73" y="359.5" font-size="12" fill="#f0efec" font-weight="600">18.4 tok/s</text>
-<text x="622.13" y="359.5" font-size="11" fill="#898781">−12.5% vs M3U</text>
-<line x1="185.84" y1="266" x2="185.84" y2="366" stroke="#383835" stroke-width="1"/>
-<text x="24" y="409" font-size="13" fill="#f0efec" font-weight="600">llama.cpp BF16 decode @512 (full precision)</text>
-<text x="24" y="433.5" font-size="12" fill="#c3c2b7">M4 Max 128GB (Metal)</text>
-<path d="M185.84,422 H577.36 Q581.36,422 581.36,426 V432 Q581.36,436 577.36,436 H185.84 Z" fill="#199e70"><title>llama.cpp BF16 decode @512 (full precision) · M4 Max 128GB (Metal): 26.5 tok/s +33% vs DGX</title></path>
-<text x="589.36" y="433.5" font-size="12" fill="#f0efec" font-weight="600">26.5 tok/s</text>
-<text x="671.76" y="433.5" font-size="11" fill="#898781">+33% vs DGX</text>
-<text x="24" y="459.5" font-size="12" fill="#c3c2b7">M3 Ultra 256GB (Metal)</text>
-<path d="M185.84,448 H564.66 Q568.66,448 568.66,452 V458 Q568.66,462 564.66,462 H185.84 Z" fill="#d95926"><title>llama.cpp BF16 decode @512 (full precision) · M3 Ultra 256GB (Metal): 25.6 tok/s +29% vs DGX</title></path>
-<text x="576.66" y="459.5" font-size="12" fill="#f0efec" font-weight="600">25.6 tok/s</text>
-<text x="659.06" y="459.5" font-size="11" fill="#898781">+29% vs DGX</text>
-<text x="24" y="485.5" font-size="12" fill="#c3c2b7">RTX Spark (N1X, CUDA)</text>
-<path d="M185.84,474 H489.65 Q493.65,474 493.65,478 V484 Q493.65,488 489.65,488 H185.84 Z" fill="#9085e9"><title>llama.cpp BF16 decode @512 (full precision) · RTX Spark (N1X, CUDA): 20.6 tok/s +3.5% vs DGX</title></path>
-<text x="501.65" y="485.5" font-size="12" fill="#f0efec" font-weight="600">20.6 tok/s</text>
-<text x="584.05" y="485.5" font-size="11" fill="#898781">+3.5% vs DGX</text>
-<text x="24" y="511.5" font-size="12" fill="#c3c2b7">DGX Spark (GB10, CUDA)</text>
-<path d="M185.84,500 H479.19 Q483.19,500 483.19,504 V510 Q483.19,514 479.19,514 H185.84 Z" fill="#3987e5"><title>llama.cpp BF16 decode @512 (full precision) · DGX Spark (GB10, CUDA): 19.9 tok/s baseline</title></path>
-<text x="491.19" y="511.5" font-size="12" fill="#f0efec" font-weight="600">19.9 tok/s</text>
-<text x="573.59" y="511.5" font-size="11" fill="#898781">baseline</text>
-<line x1="185.84" y1="418" x2="185.84" y2="518" stroke="#383835" stroke-width="1"/>
-<text x="24" y="561" font-size="13" fill="#f0efec" font-weight="600">llama.cpp BF16 decode @32K (bandwidth wins)</text>
-<text x="24" y="585.5" font-size="12" fill="#c3c2b7">M3 Ultra 256GB (Metal)</text>
-<path d="M185.84,574 H577.36 Q581.36,574 581.36,578 V584 Q581.36,588 577.36,588 H185.84 Z" fill="#d95926"><title>llama.cpp BF16 decode @32K (bandwidth wins) · M3 Ultra 256GB (Metal): 23.1 tok/s +39% vs DGX</title></path>
-<text x="589.36" y="585.5" font-size="12" fill="#f0efec" font-weight="600">23.1 tok/s</text>
-<text x="671.76" y="585.5" font-size="11" fill="#898781">+39% vs DGX</text>
-<text x="24" y="611.5" font-size="12" fill="#c3c2b7">M4 Max 128GB (Metal)</text>
-<path d="M185.84,600 H534.78 Q538.78,600 538.78,604 V610 Q538.78,614 534.78,614 H185.84 Z" fill="#199e70"><title>llama.cpp BF16 decode @32K (bandwidth wins) · M4 Max 128GB (Metal): 20.6 tok/s +24% vs DGX</title></path>
-<text x="546.78" y="611.5" font-size="12" fill="#f0efec" font-weight="600">20.6 tok/s</text>
-<text x="629.18" y="611.5" font-size="11" fill="#898781">+24% vs DGX</text>
-<text x="24" y="637.5" font-size="12" fill="#c3c2b7">RTX Spark (N1X, CUDA)</text>
-<path d="M185.84,626 H483.48 Q487.48,626 487.48,630 V636 Q487.48,640 483.48,640 H185.84 Z" fill="#9085e9"><title>llama.cpp BF16 decode @32K (bandwidth wins) · RTX Spark (N1X, CUDA): 17.6 tok/s +5.6% vs DGX</title></path>
-<text x="495.48" y="637.5" font-size="12" fill="#f0efec" font-weight="600">17.6 tok/s</text>
-<text x="577.88" y="637.5" font-size="11" fill="#898781">+5.6% vs DGX</text>
-<text x="24" y="663.5" font-size="12" fill="#c3c2b7">DGX Spark (GB10, CUDA)</text>
-<path d="M185.84,652 H467.41 Q471.41,652 471.41,656 V662 Q471.41,666 467.41,666 H185.84 Z" fill="#3987e5"><title>llama.cpp BF16 decode @32K (bandwidth wins) · DGX Spark (GB10, CUDA): 16.7 tok/s baseline</title></path>
-<text x="479.41" y="663.5" font-size="12" fill="#f0efec" font-weight="600">16.7 tok/s</text>
-<text x="561.81" y="663.5" font-size="11" fill="#898781">baseline</text>
-<line x1="185.84" y1="570" x2="185.84" y2="670" stroke="#383835" stroke-width="1"/>
-<text x="24" y="700" font-size="11" fill="#898781">Prefill @128K remains an NVIDIA win: DGX Spark 364 s vs M3 Ultra 935 s vs M4 Max 1,443 s (and 51–63 s on native Spark</text>
-<text x="24" y="716" font-size="11" fill="#898781">vLLM/SGLang).</text>
-<text x="24" y="732" font-size="11" fill="#898781">At 1M ctx on llama.cpp Q4_K_XL: M3 Ultra ~12.5 h/run (5.6 tok/s decode) vs M4 Max ~18.2–28.2 h/run (3.0–3.6 tok/s</text>
-<text x="24" y="748" font-size="11" fill="#898781">decode); both 0/3 chat.</text>
+<text x="24" y="129.5" font-size="12" fill="#c3c2b7">M5 Max 128GB (Metal)</text>
+<path d="M185.84,118 H577.36 Q581.36,118 581.36,122 V128 Q581.36,132 577.36,132 H185.84 Z" fill="#d55181"><title>llama.cpp Q4_K_XL decode @512 (same engine) · M5 Max 128GB (Metal): 38.9 tok/s passes Sparks!</title></path>
+<text x="589.36" y="129.5" font-size="12" fill="#f0efec" font-weight="600">38.9 tok/s</text>
+<text x="671.76" y="129.5" font-size="11" fill="#898781">passes Sparks!</text>
+<text x="24" y="155.5" font-size="12" fill="#c3c2b7">DGX Spark (GB10, CUDA)</text>
+<path d="M185.84,144 H573.7 Q577.7,144 577.7,148 V154 Q577.7,158 573.7,158 H185.84 Z" fill="#3987e5"><title>llama.cpp Q4_K_XL decode @512 (same engine) · DGX Spark (GB10, CUDA): 38.5 tok/s 1.38× M3U</title></path>
+<text x="585.7" y="155.5" font-size="12" fill="#f0efec" font-weight="600">38.5 tok/s</text>
+<text x="668.1" y="155.5" font-size="11" fill="#898781">1.38× M3U</text>
+<text x="24" y="181.5" font-size="12" fill="#c3c2b7">RTX Spark (N1X, CUDA)</text>
+<path d="M185.84,170 H551.12 Q555.12,170 555.12,174 V180 Q555.12,184 551.12,184 H185.84 Z" fill="#9085e9"><title>llama.cpp Q4_K_XL decode @512 (same engine) · RTX Spark (N1X, CUDA): 36.3 tok/s 1.30× M3U</title></path>
+<text x="563.12" y="181.5" font-size="12" fill="#f0efec" font-weight="600">36.3 tok/s</text>
+<text x="645.52" y="181.5" font-size="11" fill="#898781">1.30× M3U</text>
+<text x="24" y="207.5" font-size="12" fill="#c3c2b7">M4 Max 128GB (Metal)</text>
+<path d="M185.84,196 H517.46 Q521.46,196 521.46,200 V206 Q521.46,210 517.46,210 H185.84 Z" fill="#199e70"><title>llama.cpp Q4_K_XL decode @512 (same engine) · M4 Max 128GB (Metal): 33.0 tok/s 1.18× M3U</title></path>
+<text x="529.46" y="207.5" font-size="12" fill="#f0efec" font-weight="600">33.0 tok/s</text>
+<text x="611.86" y="207.5" font-size="11" fill="#898781">1.18× M3U</text>
+<text x="24" y="233.5" font-size="12" fill="#c3c2b7">M3 Ultra 256GB (Metal)</text>
+<path d="M185.84,222 H465.18 Q469.18,222 469.18,226 V232 Q469.18,236 465.18,236 H185.84 Z" fill="#d95926"><title>llama.cpp Q4_K_XL decode @512 (same engine) · M3 Ultra 256GB (Metal): 27.9 tok/s baseline</title></path>
+<text x="477.18" y="233.5" font-size="12" fill="#f0efec" font-weight="600">27.9 tok/s</text>
+<text x="559.58" y="233.5" font-size="11" fill="#898781">baseline</text>
+<line x1="185.84" y1="114" x2="185.84" y2="240" stroke="#383835" stroke-width="1"/>
+<text x="24" y="283" font-size="13" fill="#f0efec" font-weight="600">llama.cpp Q4_K_XL decode @128K (Apple leads)</text>
+<text x="24" y="307.5" font-size="12" fill="#c3c2b7">M5 Max 128GB (Metal)</text>
+<path d="M185.84,296 H577.36 Q581.36,296 581.36,300 V306 Q581.36,310 577.36,310 H185.84 Z" fill="#d55181"><title>llama.cpp Q4_K_XL decode @128K (Apple leads) · M5 Max 128GB (Metal): 21.2 tok/s #1 unified</title></path>
+<text x="589.36" y="307.5" font-size="12" fill="#f0efec" font-weight="600">21.2 tok/s</text>
+<text x="671.76" y="307.5" font-size="11" fill="#898781">#1 unified</text>
+<text x="24" y="333.5" font-size="12" fill="#c3c2b7">M3 Ultra 256GB (Metal)</text>
+<path d="M185.84,322 H575.3 Q579.3,322 579.3,326 V332 Q579.3,336 575.3,336 H185.84 Z" fill="#d95926"><title>llama.cpp Q4_K_XL decode @128K (Apple leads) · M3 Ultra 256GB (Metal): 21.0 tok/s passes Sparks</title></path>
+<text x="587.3" y="333.5" font-size="12" fill="#f0efec" font-weight="600">21.0 tok/s</text>
+<text x="669.7" y="333.5" font-size="11" fill="#898781">passes Sparks</text>
+<text x="24" y="359.5" font-size="12" fill="#c3c2b7">RTX Spark (N1X, CUDA)</text>
+<path d="M185.84,348 H562.77 Q566.77,348 566.77,352 V358 Q566.77,362 562.77,362 H185.84 Z" fill="#9085e9"><title>llama.cpp Q4_K_XL decode @128K (Apple leads) · RTX Spark (N1X, CUDA): 20.4 tok/s −3.7% vs M5</title></path>
+<text x="574.77" y="359.5" font-size="12" fill="#f0efec" font-weight="600">20.4 tok/s</text>
+<text x="657.17" y="359.5" font-size="11" fill="#898781">−3.7% vs M5</text>
+<text x="24" y="385.5" font-size="12" fill="#c3c2b7">DGX Spark (GB10, CUDA)</text>
+<path d="M185.84,374 H548.19 Q552.19,374 552.19,378 V384 Q552.19,388 548.19,388 H185.84 Z" fill="#3987e5"><title>llama.cpp Q4_K_XL decode @128K (Apple leads) · DGX Spark (GB10, CUDA): 19.6 tok/s −7.4% vs M5</title></path>
+<text x="560.19" y="385.5" font-size="12" fill="#f0efec" font-weight="600">19.6 tok/s</text>
+<text x="642.59" y="385.5" font-size="11" fill="#898781">−7.4% vs M5</text>
+<text x="24" y="411.5" font-size="12" fill="#c3c2b7">M4 Max 128GB (Metal)</text>
+<path d="M185.84,400 H525.93 Q529.93,400 529.93,404 V410 Q529.93,414 525.93,414 H185.84 Z" fill="#199e70"><title>llama.cpp Q4_K_XL decode @128K (Apple leads) · M4 Max 128GB (Metal): 18.4 tok/s −13.0% vs M5</title></path>
+<text x="537.93" y="411.5" font-size="12" fill="#f0efec" font-weight="600">18.4 tok/s</text>
+<text x="620.33" y="411.5" font-size="11" fill="#898781">−13.0% vs M5</text>
+<line x1="185.84" y1="292" x2="185.84" y2="418" stroke="#383835" stroke-width="1"/>
+<text x="24" y="461" font-size="13" fill="#f0efec" font-weight="600">llama.cpp BF16 decode @512 (full precision)</text>
+<text x="24" y="485.5" font-size="12" fill="#c3c2b7">M5 Max 128GB (Metal)</text>
+<path d="M185.84,474 H577.36 Q581.36,474 581.36,478 V484 Q581.36,488 577.36,488 H185.84 Z" fill="#d55181"><title>llama.cpp BF16 decode @512 (full precision) · M5 Max 128GB (Metal): 29.9 tok/s +50% vs DGX</title></path>
+<text x="589.36" y="485.5" font-size="12" fill="#f0efec" font-weight="600">29.9 tok/s</text>
+<text x="671.76" y="485.5" font-size="11" fill="#898781">+50% vs DGX</text>
+<text x="24" y="511.5" font-size="12" fill="#c3c2b7">M4 Max 128GB (Metal)</text>
+<path d="M185.84,500 H531.99 Q535.99,500 535.99,504 V510 Q535.99,514 531.99,514 H185.84 Z" fill="#199e70"><title>llama.cpp BF16 decode @512 (full precision) · M4 Max 128GB (Metal): 26.5 tok/s +33% vs DGX</title></path>
+<text x="543.99" y="511.5" font-size="12" fill="#f0efec" font-weight="600">26.5 tok/s</text>
+<text x="626.39" y="511.5" font-size="11" fill="#898781">+33% vs DGX</text>
+<text x="24" y="537.5" font-size="12" fill="#c3c2b7">M3 Ultra 256GB (Metal)</text>
+<path d="M185.84,526 H520.74 Q524.74,526 524.74,530 V536 Q524.74,540 520.74,540 H185.84 Z" fill="#d95926"><title>llama.cpp BF16 decode @512 (full precision) · M3 Ultra 256GB (Metal): 25.6 tok/s +29% vs DGX</title></path>
+<text x="532.74" y="537.5" font-size="12" fill="#f0efec" font-weight="600">25.6 tok/s</text>
+<text x="615.14" y="537.5" font-size="11" fill="#898781">+29% vs DGX</text>
+<text x="24" y="563.5" font-size="12" fill="#c3c2b7">RTX Spark (N1X, CUDA)</text>
+<path d="M185.84,552 H454.34 Q458.34,552 458.34,556 V562 Q458.34,566 454.34,566 H185.84 Z" fill="#9085e9"><title>llama.cpp BF16 decode @512 (full precision) · RTX Spark (N1X, CUDA): 20.6 tok/s +3.5% vs DGX</title></path>
+<text x="466.34" y="563.5" font-size="12" fill="#f0efec" font-weight="600">20.6 tok/s</text>
+<text x="548.74" y="563.5" font-size="11" fill="#898781">+3.5% vs DGX</text>
+<text x="24" y="589.5" font-size="12" fill="#c3c2b7">DGX Spark (GB10, CUDA)</text>
+<path d="M185.84,578 H445.08 Q449.08,578 449.08,582 V588 Q449.08,592 445.08,592 H185.84 Z" fill="#3987e5"><title>llama.cpp BF16 decode @512 (full precision) · DGX Spark (GB10, CUDA): 19.9 tok/s baseline</title></path>
+<text x="457.08" y="589.5" font-size="12" fill="#f0efec" font-weight="600">19.9 tok/s</text>
+<text x="539.48" y="589.5" font-size="11" fill="#898781">baseline</text>
+<line x1="185.84" y1="470" x2="185.84" y2="596" stroke="#383835" stroke-width="1"/>
+<text x="24" y="639" font-size="13" fill="#f0efec" font-weight="600">llama.cpp BF16 decode @32K (Apple sweeps)</text>
+<text x="24" y="663.5" font-size="12" fill="#c3c2b7">M5 Max 128GB (Metal)</text>
+<path d="M185.84,652 H577.36 Q581.36,652 581.36,656 V662 Q581.36,666 577.36,666 H185.84 Z" fill="#d55181"><title>llama.cpp BF16 decode @32K (Apple sweeps) · M5 Max 128GB (Metal): 23.9 tok/s +43% vs DGX</title></path>
+<text x="589.36" y="663.5" font-size="12" fill="#f0efec" font-weight="600">23.9 tok/s</text>
+<text x="671.76" y="663.5" font-size="11" fill="#898781">+43% vs DGX</text>
+<text x="24" y="689.5" font-size="12" fill="#c3c2b7">M3 Ultra 256GB (Metal)</text>
+<path d="M185.84,678 H564.62 Q568.62,678 568.62,682 V688 Q568.62,692 564.62,692 H185.84 Z" fill="#d95926"><title>llama.cpp BF16 decode @32K (Apple sweeps) · M3 Ultra 256GB (Metal): 23.1 tok/s +39% vs DGX</title></path>
+<text x="576.62" y="689.5" font-size="12" fill="#f0efec" font-weight="600">23.1 tok/s</text>
+<text x="659.02" y="689.5" font-size="11" fill="#898781">+39% vs DGX</text>
+<text x="24" y="715.5" font-size="12" fill="#c3c2b7">M4 Max 128GB (Metal)</text>
+<path d="M185.84,704 H523.41 Q527.41,704 527.41,708 V714 Q527.41,718 523.41,718 H185.84 Z" fill="#199e70"><title>llama.cpp BF16 decode @32K (Apple sweeps) · M4 Max 128GB (Metal): 20.6 tok/s +24% vs DGX</title></path>
+<text x="535.41" y="715.5" font-size="12" fill="#f0efec" font-weight="600">20.6 tok/s</text>
+<text x="617.81" y="715.5" font-size="11" fill="#898781">+24% vs DGX</text>
+<text x="24" y="741.5" font-size="12" fill="#c3c2b7">RTX Spark (N1X, CUDA)</text>
+<path d="M185.84,730 H473.76 Q477.76,730 477.76,734 V740 Q477.76,744 473.76,744 H185.84 Z" fill="#9085e9"><title>llama.cpp BF16 decode @32K (Apple sweeps) · RTX Spark (N1X, CUDA): 17.6 tok/s +5.6% vs DGX</title></path>
+<text x="485.76" y="741.5" font-size="12" fill="#f0efec" font-weight="600">17.6 tok/s</text>
+<text x="568.16" y="741.5" font-size="11" fill="#898781">+5.6% vs DGX</text>
+<text x="24" y="767.5" font-size="12" fill="#c3c2b7">DGX Spark (GB10, CUDA)</text>
+<path d="M185.84,756 H458.21 Q462.21,756 462.21,760 V766 Q462.21,770 458.21,770 H185.84 Z" fill="#3987e5"><title>llama.cpp BF16 decode @32K (Apple sweeps) · DGX Spark (GB10, CUDA): 16.7 tok/s baseline</title></path>
+<text x="470.21" y="767.5" font-size="12" fill="#f0efec" font-weight="600">16.7 tok/s</text>
+<text x="552.61" y="767.5" font-size="11" fill="#898781">baseline</text>
+<line x1="185.84" y1="648" x2="185.84" y2="774" stroke="#383835" stroke-width="1"/>
+<text x="24" y="804" font-size="11" fill="#898781">Prefill @128K remains an NVIDIA win: DGX Spark 364 s vs M3 Ultra 935 s vs M5 Max 1,020 s vs M4 Max 1,443 s (and 51–63</text>
+<text x="24" y="820" font-size="11" fill="#898781">s on Spark vLLM/SGLang).</text>
+<text x="24" y="836" font-size="11" fill="#898781">Discrete Blackwell GPUs (RTX 5090 / RTX PRO 6000) remain 2.1×–4.6× faster in single-stream decode; M5 Max 1M rung</text>
+<text x="24" y="852" font-size="11" fill="#898781">deferred per owner choice.</text>
 </svg>
