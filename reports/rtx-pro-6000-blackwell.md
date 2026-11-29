@@ -60,7 +60,7 @@ Full 3-way per-point deltas (38/38 matched): `evidence/compare-3way-350-450-600-
 | Item | Value |
 |---|---|
 | Model | Inkling-2-Mini — 26.2B total / 3.4B active MoE, middle 12 of 24 layers looped 3×, 1M trained context, vision-capable |
-| Host | titan (10.230.0.20, fabric) — RTX PRO 6000 Blackwell Workstation Edition, 97887 MiB, compute cap 12.0, driver 595.99.02, CUDA 12.8, 64 cores, 251 GB RAM |
+| Host | Workstation — RTX PRO 6000 Blackwell Workstation Edition, 97887 MiB, compute cap 12.0, driver 595.99.02, CUDA 12.8, 64 cores, 251 GB RAM |
 | Runtime A | Unsloth llama.cpp **b12588-mix** (commit 883286076) built from source on-box for sm_120 — loads `inkling2` arch GGUFs (Q4_K_XL, Q8_K_XL, DSpark drafter, mmproj) |
 | Runtime B | Mainline llama.cpp **418fe97** (build 12602, commit 418fe97b5) built on-box (CUDA 12.8, sm_120) — loads `inkling2_loop` arch GGUFs (BF16, IQ4_NL) |
 | Quants | unsloth/Inkling-2-Mini-GGUF (Q4_K_XL 17.6G, Q8_K_XL 22.9G, drafter 0.4G, mmproj-F16 0.6G); ggml-org/Inkling-2-Mini-GGUF (BF16 52G, IQ4_NL 17.6G) — staged direct from spark-1/spark-2, all sha256 verified (`evidence/stage.log`: 7/7 OK). **Same weights as the 350 W baseline.** |

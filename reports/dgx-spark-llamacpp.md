@@ -9,7 +9,7 @@ Native CUDA benchmark of Thinking Machines' **Inkling-2-Mini** on **NVIDIA DGX S
 | Item | Value |
 |---|---|
 | Model | Inkling-2-Mini — 26.2B total / 3.4B active MoE, middle 12 of 24 layers looped 3×, 1M trained context, vision-capable |
-| Hosts | spark-1 (192.168.72.232), spark-2 (192.168.72.54) — identical DGX Spark GB10 |
+| Hosts | spark-1, spark-2 — identical DGX Spark GB10 |
 | Runtime A | Unsloth prebuilt llama.cpp **b12588** (CUDA, sm_121) — loads `inkling2` arch GGUFs (Q4_K_XL, Q8_K_XL, DSpark drafter, mmproj) |
 | Runtime B | Mainline llama.cpp **418fe97** built on-box (CUDA 13.0, sm_121) — loads `inkling2_loop` arch GGUFs (BF16, IQ4_NL) |
 | Quants | unsloth/Inkling-2-Mini-GGUF @ ea0c79b (Q4_K_XL, Q8_K_XL); ggml-org/Inkling-2-Mini-GGUF @ db61c5b (BF16, IQ4_NL) |
@@ -129,7 +129,7 @@ An earlier attempt fanned out one SSH session per worker from the Mac; the Spark
 
 ## Track K — Two-node over 200G fabric (Q4_K_XL, RPC offload)
 
-llama-server on spark-1 with `--rpc 10.230.0.2:50052` (ggml-rpc-server on spark-2), fabric link (0% loss, ~1.4 ms RTT; both rails 200 Gbps, UP). Median of 3:
+llama-server on spark-1 with `--rpc <spark-2-fabric-ip>:50052` (ggml-rpc-server on spark-2), fabric link (0% loss, ~1.4 ms RTT; both rails 200 Gbps, UP). Median of 3:
 
 | Context | Decode tok/s | Prefill tok/s | TTFT (s) |
 |---:|---:|---:|---:|

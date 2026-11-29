@@ -271,7 +271,7 @@ def build_07_apple_vs_nvidia(theme: Theme) -> str:
     bf16_512 = BarPanel(
         title="llama.cpp BF16 decode @512 (full precision)",
         rows=[
-            BarRow("M5 Max 128GB (Metal)", 29.90, "29.9 tok/s", "magenta", "+50% vs DGX"),
+            BarRow("M5 Max 128GB (Metal)", 29.90, "29.9 tok/s", "magenta", "+51% vs DGX"),
             BarRow("M4 Max 128GB (Metal)", 26.47, "26.5 tok/s", "aqua", "+33% vs DGX"),
             BarRow("M3 Ultra 256GB (Metal)", 25.62, "25.6 tok/s", "orange", "+29% vs DGX"),
             BarRow("RTX Spark (N1X, CUDA)", 20.60, "20.6 tok/s", "violet", "+3.5% vs DGX"),
@@ -290,10 +290,10 @@ def build_07_apple_vs_nvidia(theme: Theme) -> str:
     )
     caption = Caption(
         title="Apple Silicon Metal vs NVIDIA Unified-Memory Sparks (same llama.cpp engine)",
-        subtitle=("Identical GGUF weights and harness. M5 Max beats both NVIDIA Sparks on llama.cpp Q4 & BF16 decode; NVIDIA still dominates prefill & native engines.",),
+        subtitle=("Identical GGUF weights and harness. M5 Max beats both Sparks on Track A Q4 & BF16 decode; NVIDIA still dominates prefill & native engines.",),
         footnotes=(
             "Prefill @128K remains an NVIDIA win: DGX Spark 364 s vs M3 Ultra 935 s vs M5 Max 1,020 s vs M4 Max 1,443 s (and 51–63 s on Spark vLLM/SGLang).",
-            "Discrete Blackwell GPUs (RTX 5090 / RTX PRO 6000) remain 2.1×–4.6× faster in single-stream decode; M5 Max 1M rung deferred per owner choice.",
+            "Discrete Blackwell GPUs (RTX 5090 / RTX PRO 6000) are 2.1×–3.1× faster @512 on identical llama.cpp Q4_K_XL decode; M5 Max was capped at 262K (1M not run).",
         ),
     )
     return bar_panels(caption, [q4_512, q4_128k, bf16_512, bf16_32k], theme, columns=2)
@@ -301,15 +301,15 @@ def build_07_apple_vs_nvidia(theme: Theme) -> str:
 
 def build_08_apple_deep_dive(theme: Theme) -> str:
     q_512 = BarPanel(
-        title="Precision ladder @512 (M5 Max sweeps every quant)",
+        title="Precision ladder @512 (M5 Max leads all 4 quants)",
         rows=[
-            BarRow("M5 Max · IQ4_NL", 40.24, "40.2 tok/s", "magenta", "first Mac >40"),
+            BarRow("M5 Max · IQ4_NL", 40.24, "40.2 tok/s", "magenta", "top of 3 Macs"),
             BarRow("M5 Max · Q4_K_XL", 37.54, "37.5 tok/s", "magenta", "+15% vs M4"),
             BarRow("M4 Max · IQ4_NL", 35.23, "35.2 tok/s", "aqua", "fastest M4"),
             BarRow("M5 Max · Q8_K_XL", 34.82, "34.8 tok/s", "magenta", "+18% vs M4"),
             BarRow("M4 Max · Q4_K_XL", 32.57, "32.6 tok/s", "aqua", "+17% vs M3U"),
             BarRow("M3 Ultra · IQ4_NL", 30.19, "30.2 tok/s", "orange", "fastest M3U"),
-            BarRow("M5 Max · BF16", 29.90, "29.9 tok/s", "magenta", "+50% vs DGX"),
+            BarRow("M5 Max · BF16", 29.90, "29.9 tok/s", "magenta", "+51% vs DGX"),
             BarRow("M4 Max · Q8_K_XL", 29.63, "29.6 tok/s", "aqua", "+12% vs M3U"),
             BarRow("M3 Ultra · Q4_K_XL", 27.89, "27.9 tok/s", "orange", "baseline"),
             BarRow("M3 Ultra · Q8_K_XL", 26.50, "26.5 tok/s", "orange", "—"),
@@ -318,13 +318,13 @@ def build_08_apple_deep_dive(theme: Theme) -> str:
         ],
     )
     long_ctx = BarPanel(
-        title="Long-context decode @32K & @128K (M5 Max holds #1)",
+        title="Long-context decode @32K & @128K",
         rows=[
             BarRow("M5 Max · IQ4_NL @32K", 34.03, "34.0 tok/s", "magenta", "+23% vs M4"),
             BarRow("M4 Max · IQ4_NL @32K", 27.64, "27.6 tok/s", "aqua", "+3.5% vs M3U"),
             BarRow("M5 Max · Q8_K_XL @32K", 27.61, "27.6 tok/s", "magenta", "+15% vs M3U"),
             BarRow("M3 Ultra · IQ4_NL @32K", 26.70, "26.7 tok/s", "orange", "fastest M3U"),
-            BarRow("M4 Max · Q4_K_XL @32K", 26.03, "26.0 tok/s", "aqua", "ties M5 B*"),
+            BarRow("M4 Max · Q4_K_XL @32K", 26.03, "26.0 tok/s", "aqua", "edges M5 B*"),
             BarRow("M5 Max · Q4_K_XL @32K*", 26.00, "26.0 tok/s", "magenta", "Track A: 30.2"),
             BarRow("M3 Ultra · Q4_K_XL @32K", 24.97, "25.0 tok/s", "orange", "baseline"),
             BarRow("M5 Max · BF16 @32K", 23.90, "23.9 tok/s", "magenta", "+43% vs DGX"),
@@ -336,10 +336,10 @@ def build_08_apple_deep_dive(theme: Theme) -> str:
     )
     caption = Caption(
         title="Apple Silicon 3-way: M5 Max 128GB vs M4 Max 128GB vs M3 Ultra 256GB",
-        subtitle=("Identical llama.cpp Metal harness & GGUFs. M5 Max breaks 40 tok/s on IQ4_NL and leads at every precision and context up to 128K.",),
+        subtitle=("Identical llama.cpp Metal harness & GGUFs. M5 Max hits 40.2 tok/s on IQ4_NL and leads @512 & @128K (Track B Q4 @32K is 26.00 vs M4 26.03).",),
         footnotes=(
             "*M5 Max Track B Q4_K_XL @32K runs were [25.57, 26.00, 31.45] (median 26.0); Track A Q4_K_XL @32K median was 30.17 tok/s.",
-            "Short prefill @512 (Track B): M5 Max 741–805 tok/s vs M3 Ultra 544–579 vs M4 Max 471–496. M3 Ultra retains a slight prefill edge at 128K (140 vs 128).",
+            "Short prefill @512 (Track B): M5 Max 741–805 tok/s (+28–48% vs M3 Ultra 544–579, +49–71% vs M4 Max 471–496). M3 Ultra edges 128K prefill (140 vs 128).",
         ),
     )
     return bar_panels(caption, [q_512, long_ctx], theme, columns=2)

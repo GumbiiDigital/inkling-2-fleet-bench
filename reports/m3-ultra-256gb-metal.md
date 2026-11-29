@@ -9,7 +9,7 @@ Metal benchmark of Thinking Machines' **Inkling-2-Mini** on **Mac 3** (Mac Studi
 | Item | Value |
 |---|---|
 | Model | Inkling-2-Mini — 26.2B total / 3.4B active MoE, middle 12 of 24 layers looped 3×, 1M trained context, vision-capable |
-| Host | mac3 (fabric 10.230.0.32) — M3 Ultra, 256 GB unified memory, Metal |
+| Host | Mac Studio — M3 Ultra, 256 GB unified memory, Metal |
 | Runtime A | Unsloth llama.cpp **b12588** (commit 883286076), macOS-arm64 CI artifact (run 289) — loads `inkling2` arch GGUFs (Q4_K_XL, Q8_K_XL, DSpark drafter, mmproj); Metal, draft-dspark present |
 | Runtime B | Mainline llama.cpp **418fe97** built on-box (Metal) — loads `inkling2_loop` arch GGUFs (BF16, IQ4_NL) |
 | Quants | unsloth/Inkling-2-Mini-GGUF @ ea0c79b (Q4_K_XL, Q8_K_XL); ggml-org/Inkling-2-Mini-GGUF @ db61c5b (BF16, IQ4_NL) — same files/revisions as the Spark job |

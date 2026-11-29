@@ -1,11 +1,11 @@
-# Inkling-2-Mini Benchmark Report — M5 Max (`m5`, 128 GB)
+# Inkling-2-Mini Benchmark Report — M5 Max (128 GB)
 
-**Status: FINAL (PASS <=262K).** All approved tracks (`A`, `B`, `C`, `D <=262K`, `E`, `G`, `H`) and conditional track `J` completed with exit 0 (`results/run-m5.exit = 0`), and `harness/verify.py` passed cleanly (`results/verify-m5.exit = 0`, 37 JSON records). Conditional tracks `F` (VarLoop baked into GGUF) and `K` (two-node RPC, single-host project) recorded `status: blocked` as expected. Track `D` 1M rung deferred per owner choice.
+**Status: FINAL (PASS <=262K).** All approved tracks (`A`, `B`, `C`, `D <=262K`, `E`, `G`, `H`) and conditional track `J` completed with exit 0 (`results/run-m5.exit = 0`), and `harness/verify.py` passed cleanly (`results/verify-m5.exit = 0`, 35 executed + 2 blocked stub records = 37 JSONs). Conditional tracks `F` (VarLoop baked into GGUF) and `K` (two-node RPC, single-host project) recorded `status: blocked` as expected. Track `D` 1M rung was not run (capped at 262K).
 
-- **Host:** `m5` (`Mac17,7`), Apple M5 Max (18-core CPU, Metal `MTL0: Apple M5 Max`, 128 GB unified memory, `110,100 MiB` free at smoke), 10GbE fabric `10.230.0.40`.
-- **Campaign:** Launched `2026-11-28T22:28:48Z` (`A C G E H B D(<=262K)` + 3/4 `J` landed cleanly through `2026-11-29T13:14Z`; local orchestrator exited during host restart at `~13:15Z`; resumed `J F K` + `verify.py` via `fleet-lease run --wait --requeue-on-yield --box m5-max` at `14:05:13Z` and finished `14:24:49Z` with `rc=0 verify=0`).
+- **Host:** Apple M5 Max (18-core CPU, Metal `MTL0: Apple M5 Max`, 128 GB unified memory, `110,100 MiB` free at smoke), 10GbE LAN.
+- **Campaign:** Launched `2026-11-28T22:28:48Z` (`A C G E H B D(<=262K)` landed cleanly through `2026-11-29T13:02Z`; local orchestrator exited during host restart at `~13:15Z`; resumed and re-ran all 4 Track `J` cells plus `F`, `K`, and `verify.py` from `14:05:13Z` to `14:24:49Z` with `rc=0 verify=0`).
 - **Harness:** Byte-identical M6 detached-transport harness (`191` unit tests green) with `harness/config-m5.json` (`needle_plan` capped at `262144`). Seed `33003`; 3 runs per point, medians reported; `PREFILL_HEADROOM 384`.
-- **Audit Standard:** Every number below was extracted directly from the 37 raw `results/*.json` records with zero transcription approximations.
+- **Audit Standard:** Every M5 Max metric below was extracted directly from the 37 raw `results/*.json` records (comparison figures from other hosts are rounded from their published summaries).
 
 ---
 
@@ -34,7 +34,7 @@ Dual-runtime Metal smoke PASS prior to campaign: `mix + Q4_K_XL` `37.3 tok/s`, `
 | 131072 | think | **128.82** | `[128.82, 128.30, 128.97]` | **20.88** | `[20.81, 21.42, 20.88]` | 1014.65 |
 
 **Key findings (Track A, `no-think`):**
-- **Fastest Apple Silicon decode at every single context length:** Beats M4 Max by **+14.9% to +19.7%** (`38.89` vs `33.00` @512, `36.26` vs `30.30` @8K, `30.17` vs `26.10` @32K, `21.15` vs `18.40` @128K) and beats M3 Ultra across all four rungs (`38.89` vs `27.86` @512 **+39.6%**, `36.26` vs `26.41` @8K **+37.3%**, `30.17` vs `24.90` @32K **+21.2%**, `21.15` vs `21.04` @128K **+0.5%**).
+- **Fastest Apple Silicon decode at every single context length:** Beats M4 Max by **+14.9% to +19.7%** (`38.89` vs `33.0` @512, `36.26` vs `30.3` @8K, `30.17` vs `26.1` @32K, `21.15` vs `18.4` @128K) and beats M3 Ultra across all four rungs (`38.89` vs `27.86` @512 **+39.6%**, `36.26` vs `26.41` @8K **+37.3%**, `30.17` vs `24.90` @32K **+21.2%**, `21.15` vs `21.04` @128K **+0.5%**).
 - **Beats DGX Spark (`llama.cpp` Q4_K_XL) at every context length in decode:** `38.89` vs `38.53` @512, `36.26` vs `32.86` @8K, `30.17` vs `28.74` @32K, `21.15` vs `19.59` @128K.
 - **Massive prefill leap over M4 Max:** `+65.1%` at 8K (`525.88` vs `318.5`), `+42.6%` at 32K (`267.70` vs `187.7`), and `+41.5%` at 128K (`128.18` vs `90.6`). Beats M3 Ultra at 8K (`525.88` vs `399.0`), while M3 Ultra retains a slight prefill edge at 32K (`283.0` vs `267.7`) and 128K (`140.0` vs `128.2`).
 - **Caveat:** Run-1 cold-cache jitter at `@512 no-think` (`145.22` vs `352.28`/`417.45`) and `@8192 think` (`529.67` vs `364.70`/`375.98`) is preserved verbatim; medians are unaffected by run-1 cold jitter at 512.
@@ -51,10 +51,10 @@ Dual-runtime Metal smoke PASS prior to campaign: `mix + Q4_K_XL` `37.3 tok/s`, `
 | `BF16` | mainline | **741.42** | **29.90** | 0.52 s | **302.83** | **23.90** | `[24.29, 22.45, 23.90]` | 107.78 s |
 
 **Key findings (Track B):**
-- **First Apple Silicon >40 tok/s:** `IQ4_NL` hits **40.24 tok/s** at 512 and **34.03 tok/s** at 32K (vs M4 Max `35.23` / `27.64` and M3 Ultra `30.19` / `26.70`).
-- **Full-precision `BF16` runs at `29.90 tok/s` (@512) and `23.90 tok/s` (@32K)** — beating both M3 Ultra (`25.62` / `23.13`) and M4 Max (`26.47` / `20.64`) and beating DGX Spark's BF16 decode (`19.9` / `16.7`) by **+50.3%** / **+43.1%**.
-- **Short-context prefill explosion:** `741–805 tok/s` at 512 across all 4 precisions (`+34%` to `+48%` over M3 Ultra's `544–579 tok/s`, `+50%` to `+71%` over M4 Max's `471–496 tok/s`).
-- **Anomaly noted honestly:** `Q4_K_XL @32K` showed run-to-run variance (`[25.57, 26.00, 31.45]`, median `26.00`, lower than Track A's `30.17` and lower than `Q8_K_XL @32K`'s `27.61`). Both values are reported verbatim without cherry-picking.
+- **Only Mac in our 3-Mac test >40 tok/s:** `IQ4_NL` hits **40.24 tok/s** at 512 and **34.03 tok/s** at 32K (vs M4 Max `35.23` / `27.64` and M3 Ultra `30.19` / `26.70`).
+- **Full-precision `BF16` runs at `29.90 tok/s` (@512) and `23.90 tok/s` (@32K)** — beating both M3 Ultra (`25.62` / `23.13`) and M4 Max (`26.47` / `20.64`) and beating DGX Spark's BF16 decode (`19.9` / `16.7`, raw `19.85` / `16.74`) by **+50.6%** / **+42.8%**.
+- **Short-context prefill leap:** `741–805 tok/s` at 512 across all 4 precisions (`+28%` to `+48%` over M3 Ultra's `544–579 tok/s`, `+49%` to `+71%` over M4 Max's `471–496 tok/s`).
+- **Anomaly noted honestly:** `Q4_K_XL @32K` showed run-to-run variance (`[25.57, 26.00, 31.45]`, median `26.00`, lower than Track A's `30.17`, lower than `Q8_K_XL @32K`'s `27.61`, and behind DGX Spark `28.87` / RTX Spark `29.24` on Track B). Both values are reported verbatim without cherry-picking.
 
 ---
 
@@ -79,7 +79,7 @@ Dual-runtime Metal smoke PASS prior to campaign: `mix + Q4_K_XL` `37.3 tok/s`, `
 | 65536 | 0.9 | **1.0** | `[1.0, 1.0, 0.0]` | `[T, T, T]` | `['stop', 'stop', 'length']` | `[F, F, F]` |
 | 131072 | 0.5 | **0.0** | `[1.0, 0.0, 0.0]` | `[T, T, T]` | `['stop', 'length', 'length']` | `[F, F, F]` |
 | 262144 | 0.5 | **0.0** | `[0.0, 0.0, 0.0]` | `[T, F, T]` | `['length', 'length', 'length']` | `[F, F, F]` |
-| 1047040 | 0.5 | **DEFERRED** | — | — | — | — |
+| 1047040 | 0.5 | **NOT RUN** | — | — | — | — |
 
 **Summary:** `16K`: **8/9** (`9/9` in reasoning); `64K`: **6/9** (`8/9` in reasoning; `depth=0.5` median `0.0`); `131K`: **1/3** (`3/3` in reasoning); `262K`: **0/3** (`2/3` in reasoning). Reproduces the exact fleet-wide model-level reasoning-budget exhaustion pattern seen on CUDA and Metal alike.
 
@@ -107,7 +107,7 @@ Dual-runtime Metal smoke PASS prior to campaign: `mix + Q4_K_XL` `37.3 tok/s`, `
 ## Track H — 30-Minute Thermal Soak (Methodological Caveat!)
 
 - **Raw JSON values (`H-m5-q4_k_xl--soak_s-600-windows-3.json`):** `decode_tok_s` = `[2.0574, 2.0555, 2.0536]` (`-0.18%` drift), `requests` = `[20, 20, 20]`, `thermal_state` = `['nominal', 'nominal', 'nominal']`.
-- **CRITICAL AUDIT FINDING (NOT comparable to M3U/M4 soak throughput):** Unlike M3 Ultra and M4 Max (which ran Track H *before* the M6 detached-transport patch and executed `229` and `256` back-to-back requests per 600s window), M5 Max ran Track H *after* the M6 detached-transport patch, which polls each remote HTTP request on a fixed **30-second interval** (`600s / 30s = 20 requests/window`, `20 × 64 tok / ~622s = 2.06 tok/s`). Therefore, M5 Max's `2.06 tok/s` in Track H is a **harness polling-interval artifact**, not a GPU throughput measurement and not a saturated thermal stress test. Sustained thermal stability under real load is instead evidenced by 14+ continuous hours of Track A/B/D/E execution with zero thermal fade (e.g., Track A `@128K` runs `[21.35, 21.10, 21.15]` tok/s and Track E `p=64` `[233.73, 304.77, 320.85]` tok/s).
+- **CRITICAL AUDIT FINDING (NOT comparable to M3U/M4 soak throughput):** Unlike M3 Ultra and M4 Max (which ran Track H *before* the M6 detached-transport patch and executed `229` and `256` back-to-back requests per 600s window), M5 Max ran Track H *after* the M6 detached-transport patch, which polls each remote HTTP request on a fixed **30-second interval** (`600s / 30s = 20 requests/window`, `20 × 64 tok / ~622s = 2.06 tok/s`). Therefore, M5 Max's `2.06 tok/s` in Track H is a **harness polling-interval artifact**, not a GPU throughput measurement and not a saturated thermal stress test. `pmset -g therm` read `nominal` at the end of all three 10-minute windows, but those near-idle windows do not prove zero thermal throttling under sustained load.
 
 ---
 
@@ -125,8 +125,8 @@ Confirms the 7-machine fleet-wide finding: `draft-dspark` speculative decoding s
 ## Verification Gate
 
 ```text
-PASS: /Volumes/Gumbii_Digital_Backup/Projects/Inkling 2 [M5 Max 128]/results
+PASS: results/
 ```
 - `results/run-m5.exit`: `0`
 - `results/verify-m5.exit`: `0`
-- Total records verified: `37` (`A:8, B:8, C:1, D:8, E:4, F:1 blocked, G:1, H:1, J:4, K:1 blocked`).
+- Total records verified: `37` (`35` executed + `2` blocked stubs: `A:8, B:8, C:1, D:8, E:4, F:1 blocked, G:1, H:1, J:4, K:1 blocked`).

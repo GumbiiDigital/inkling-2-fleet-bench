@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="840" height="868" viewBox="0 0 840 868" role="img" aria-label="Apple Silicon Metal vs NVIDIA Unified-Memory Sparks (same llama.cpp engine) Identical GGUF weights and harness. M5 Max beats both NVIDIA Sparks on llama.cpp Q4 &amp; BF16 decode; NVIDIA still dominates prefill &amp; native engines." font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" data-x-scale="linear" data-y-scale="linear">
-<title>Apple Silicon Metal vs NVIDIA Unified-Memory Sparks (same llama.cpp engine) Identical GGUF weights and harness. M5 Max beats both NVIDIA Sparks on llama.cpp Q4 &amp; BF16 decode; NVIDIA still dominates prefill &amp; native engines.</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="868" viewBox="0 0 840 868" role="img" aria-label="Apple Silicon Metal vs NVIDIA Unified-Memory Sparks (same llama.cpp engine) Identical GGUF weights and harness. M5 Max beats both Sparks on Track A Q4 &amp; BF16 decode; NVIDIA still dominates prefill &amp; native engines." font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" data-x-scale="linear" data-y-scale="linear">
+<title>Apple Silicon Metal vs NVIDIA Unified-Memory Sparks (same llama.cpp engine) Identical GGUF weights and harness. M5 Max beats both Sparks on Track A Q4 &amp; BF16 decode; NVIDIA still dominates prefill &amp; native engines.</title>
 <rect x="0.5" y="0.5" width="839" height="867" fill="#1a1a19" rx="8" stroke="#2c2c2a" stroke-width="1"/>
 <text x="24" y="40" font-size="16" fill="#f0efec" font-weight="600">Apple Silicon Metal vs NVIDIA Unified-Memory Sparks (same llama.cpp engine)</text>
-<text x="24" y="57" font-size="12" fill="#c3c2b7">Identical GGUF weights and harness. M5 Max beats both NVIDIA Sparks on llama.cpp Q4 &amp; BF16 decode; NVIDIA</text>
-<text x="24" y="74" font-size="12" fill="#c3c2b7">still dominates prefill &amp; native engines.</text>
+<text x="24" y="57" font-size="12" fill="#c3c2b7">Identical GGUF weights and harness. M5 Max beats both Sparks on Track A Q4 &amp; BF16 decode; NVIDIA still</text>
+<text x="24" y="74" font-size="12" fill="#c3c2b7">dominates prefill &amp; native engines.</text>
 <text x="24" y="105" font-size="13" fill="#f0efec" font-weight="600">llama.cpp Q4_K_XL decode @512 (same engine)</text>
 <text x="24" y="129.5" font-size="12" fill="#c3c2b7">M5 Max 128GB (Metal)</text>
 <path d="M185.84,118 H577.36 Q581.36,118 581.36,122 V128 Q581.36,132 577.36,132 H185.84 Z" fill="#d55181"><title>llama.cpp Q4_K_XL decode @512 (same engine) · M5 Max 128GB (Metal): 38.9 tok/s passes Sparks!</title></path>
@@ -50,9 +50,9 @@
 <line x1="185.84" y1="292" x2="185.84" y2="418" stroke="#383835" stroke-width="1"/>
 <text x="24" y="461" font-size="13" fill="#f0efec" font-weight="600">llama.cpp BF16 decode @512 (full precision)</text>
 <text x="24" y="485.5" font-size="12" fill="#c3c2b7">M5 Max 128GB (Metal)</text>
-<path d="M185.84,474 H577.36 Q581.36,474 581.36,478 V484 Q581.36,488 577.36,488 H185.84 Z" fill="#d55181"><title>llama.cpp BF16 decode @512 (full precision) · M5 Max 128GB (Metal): 29.9 tok/s +50% vs DGX</title></path>
+<path d="M185.84,474 H577.36 Q581.36,474 581.36,478 V484 Q581.36,488 577.36,488 H185.84 Z" fill="#d55181"><title>llama.cpp BF16 decode @512 (full precision) · M5 Max 128GB (Metal): 29.9 tok/s +51% vs DGX</title></path>
 <text x="589.36" y="485.5" font-size="12" fill="#f0efec" font-weight="600">29.9 tok/s</text>
-<text x="671.76" y="485.5" font-size="11" fill="#898781">+50% vs DGX</text>
+<text x="671.76" y="485.5" font-size="11" fill="#898781">+51% vs DGX</text>
 <text x="24" y="511.5" font-size="12" fill="#c3c2b7">M4 Max 128GB (Metal)</text>
 <path d="M185.84,500 H531.99 Q535.99,500 535.99,504 V510 Q535.99,514 531.99,514 H185.84 Z" fill="#199e70"><title>llama.cpp BF16 decode @512 (full precision) · M4 Max 128GB (Metal): 26.5 tok/s +33% vs DGX</title></path>
 <text x="543.99" y="511.5" font-size="12" fill="#f0efec" font-weight="600">26.5 tok/s</text>
@@ -94,6 +94,6 @@
 <line x1="185.84" y1="648" x2="185.84" y2="774" stroke="#383835" stroke-width="1"/>
 <text x="24" y="804" font-size="11" fill="#898781">Prefill @128K remains an NVIDIA win: DGX Spark 364 s vs M3 Ultra 935 s vs M5 Max 1,020 s vs M4 Max 1,443 s (and 51–63</text>
 <text x="24" y="820" font-size="11" fill="#898781">s on Spark vLLM/SGLang).</text>
-<text x="24" y="836" font-size="11" fill="#898781">Discrete Blackwell GPUs (RTX 5090 / RTX PRO 6000) remain 2.1×–4.6× faster in single-stream decode; M5 Max 1M rung</text>
-<text x="24" y="852" font-size="11" fill="#898781">deferred per owner choice.</text>
+<text x="24" y="836" font-size="11" fill="#898781">Discrete Blackwell GPUs (RTX 5090 / RTX PRO 6000) are 2.1×–3.1× faster @512 on identical llama.cpp Q4_K_XL decode; M5</text>
+<text x="24" y="852" font-size="11" fill="#898781">Max was capped at 262K (1M not run).</text>
 </svg>

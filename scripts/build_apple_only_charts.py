@@ -81,9 +81,9 @@ def chart_01_speed(theme: Theme) -> str:
 
 def chart_02_precision(theme: Theme) -> str:
     p512 = BarPanel(
-        title="Precision ladder @512 (M5 Max sweeps every quant)",
+        title="Precision ladder @512 (M5 Max leads all 4 quants)",
         rows=[
-            BarRow("M5 Max · IQ4_NL", 40.24, "40.2 tok/s", "magenta", "first Mac >40"),
+            BarRow("M5 Max · IQ4_NL", 40.24, "40.2 tok/s", "magenta", "top of 3 Macs"),
             BarRow("M5 Max · Q4_K_XL", 37.54, "37.5 tok/s", "magenta", "+15% vs M4"),
             BarRow("M4 Max · IQ4_NL", 35.23, "35.2 tok/s", "aqua", "fastest M4"),
             BarRow("M5 Max · Q8_K_XL", 34.82, "34.8 tok/s", "magenta", "+18% vs M4"),
@@ -98,13 +98,13 @@ def chart_02_precision(theme: Theme) -> str:
         ],
     )
     p32k = BarPanel(
-        title="Precision ladder @32K (M5 Max holds #1 in IQ4 & BF16)",
+        title="Precision ladder @32K (M5 Max leads IQ4, Q8 & BF16)",
         rows=[
             BarRow("M5 Max · IQ4_NL", 34.03, "34.0 tok/s", "magenta", "+23% vs M4"),
             BarRow("M4 Max · IQ4_NL", 27.64, "27.6 tok/s", "aqua", "+3.5% vs M3U"),
             BarRow("M5 Max · Q8_K_XL", 27.61, "27.6 tok/s", "magenta", "+15% vs M3U"),
             BarRow("M3 Ultra · IQ4_NL", 26.70, "26.7 tok/s", "orange", "fastest M3U"),
-            BarRow("M4 Max · Q4_K_XL", 26.03, "26.0 tok/s", "aqua", "ties M5 B*"),
+            BarRow("M4 Max · Q4_K_XL", 26.03, "26.0 tok/s", "aqua", "edges M5 B*"),
             BarRow("M5 Max · Q4_K_XL*", 26.00, "26.0 tok/s", "magenta", "Track A: 30.2"),
             BarRow("M3 Ultra · Q4_K_XL", 24.97, "25.0 tok/s", "orange", "baseline"),
             BarRow("M3 Ultra · Q8_K_XL", 23.95, "24.0 tok/s", "orange", "—"),
@@ -116,10 +116,10 @@ def chart_02_precision(theme: Theme) -> str:
     )
     caption = Caption(
         title="Apple Silicon precision ladder: IQ4_NL, Q4_K_XL, Q8_K_XL, and full BF16",
-        subtitle=("Identical GGUF weights on llama.cpp Metal (median of 3). M5 Max breaks 40 tok/s on IQ4_NL and hits 29.9 tok/s in full BF16.",),
+        subtitle=("Identical GGUF weights on llama.cpp Metal (median of 3). M5 Max hits 40.2 tok/s on IQ4_NL and 29.9 tok/s in full BF16.",),
         footnotes=(
             "*M5 Max Track B Q4_K_XL @32K runs were [25.57, 26.00, 31.45] (median 26.0); Track A Q4_K_XL @32K median was 30.17 tok/s.",
-            "Short prefill @512 (Track B): M5 Max 741–805 tok/s vs M3 Ultra 544–579 vs M4 Max 471–496. Full 52.2 GB BF16 fits on all 3 Macs.",
+            "Short prefill @512 (Track B): M5 Max 741–805 tok/s (+28–48% vs M3U 544–579, +49–71% vs M4 471–496). Full 52.2 GB BF16 fits on all 3 Macs.",
         ),
     )
     return bar_panels(caption, [p512, p32k], theme, columns=2)
@@ -182,7 +182,7 @@ def chart_04_dspark_1m(theme: Theme) -> str:
         subtitle=("DSpark GGUF drafter hurts decode on all 3 Macs (0.47×–0.58×); M5 Max leaps ahead in 8K prefill while M3 Ultra edges 128K.",),
         footnotes=(
             "1M context (1,047,040 tok) completed cleanly with 0 OOM on M3 Ultra (~12.5 h/run, 23.1 tok/s prefill, 5.6 decode) and M4 Max (18.2–28.2 h/run, 15.9 / 3.1).",
-            "M5 Max 1M rung deferred per owner choice (all tracks through 262K verified PASS). Eval sanity (Track C): M5 Max 83.3%, M3 Ultra 83.3%, M4 Max 80.0%.",
+            "M5 Max was capped at 262K (1M not run; all tracks through 262K verified PASS). Eval sanity (Track C): M5 Max 83.3%, M3 Ultra 83.3%, M4 Max 80.0%.",
         ),
     )
     return bar_panels(caption, [dspark, prefill], theme, columns=2)
